@@ -1,0 +1,19 @@
+services:
+  app:
+    build: ../01-local-service/app
+    environment:
+      FAIL_EVERY: "10"
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  prometheus:
+    image: "${PROMETHEUS_IMAGE:?Set PROMETHEUS_IMAGE to a reviewed Prometheus image digest}"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2h
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"

@@ -1,0 +1,10 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: field-guide
+  namespace: field-guide
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: field-guide

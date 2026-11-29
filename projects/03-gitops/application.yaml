@@ -1,0 +1,21 @@
+# Edit repoURL and targetRevision before applying to your own Argo CD installation.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: field-guide
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git
+    targetRevision: YOUR_REVIEWED_COMMIT_SHA
+    path: projects/02-kubernetes/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: field-guide
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
