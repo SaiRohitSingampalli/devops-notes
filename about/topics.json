@@ -1,0 +1,3266 @@
+[
+  {
+    "slug": "01-devops-culture",
+    "title": "DevOps, delivery systems, and engineering culture",
+    "prerequisites": "None. Basic familiarity with how software is built and released helps.",
+    "path": "topics/01-devops-culture/README.md",
+    "sources": [
+      {
+        "title": "DORA: software delivery performance metrics",
+        "url": "https://dora.dev/guides/dora-metrics/"
+      },
+      {
+        "title": "DORA capability catalog",
+        "url": "https://dora.dev/capabilities/"
+      },
+      {
+        "title": "DORA: generative organizational culture",
+        "url": "https://dora.dev/capabilities/generative-organizational-culture/"
+      },
+      {
+        "title": "Google SRE book: eliminating toil",
+        "url": "https://sre.google/sre-book/eliminating-toil/"
+      },
+      {
+        "title": "Martin Fowler: Continuous Integration",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "title": "Continuous Delivery (Jez Humble)",
+        "url": "https://continuousdelivery.com/"
+      },
+      {
+        "title": "Trunk-based development",
+        "url": "https://trunkbaseddevelopment.com/"
+      },
+      {
+        "title": "Team Topologies: key concepts",
+        "url": "https://teamtopologies.com/key-concepts"
+      },
+      {
+        "title": "The SPACE of developer productivity (ACM Queue)",
+        "url": "https://queue.acm.org/detail.cfm?id=3454124"
+      },
+      {
+        "title": "DevEx: what actually drives productivity (ACM Queue)",
+        "url": "https://queue.acm.org/detail.cfm?id=3595878"
+      }
+    ]
+  },
+  {
+    "slug": "02-linux-operating-systems",
+    "title": "Linux and operating-system fundamentals",
+    "prerequisites": "A terminal and a disposable Linux virtual machine (Ubuntu, Debian, Fedora, or a cloud VM). Some labs need root inside that VM; never practice on a shared or production server.",
+    "path": "topics/02-linux-operating-systems/README.md",
+    "sources": [
+      {
+        "title": "Linux kernel documentation: cgroup v2",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      },
+      {
+        "title": "Linux kernel documentation: pressure stall information",
+        "url": "https://docs.kernel.org/accounting/psi.html"
+      },
+      {
+        "title": "Linux kernel documentation: sysctl",
+        "url": "https://docs.kernel.org/admin-guide/sysctl/index.html"
+      },
+      {
+        "title": "systemd service units",
+        "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+      },
+      {
+        "title": "systemd execution and sandboxing options",
+        "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+      },
+      {
+        "title": "systemd timers",
+        "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html"
+      },
+      {
+        "title": "Linux manual pages",
+        "url": "https://www.kernel.org/doc/man-pages/"
+      },
+      {
+        "title": "capabilities(7) manual page",
+        "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+      },
+      {
+        "title": "namespaces(7) manual page",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      },
+      {
+        "title": "proc(5) manual page",
+        "url": "https://man7.org/linux/man-pages/man5/proc.5.html"
+      },
+      {
+        "title": "Filesystem Hierarchy Standard 3.0",
+        "url": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html"
+      },
+      {
+        "title": "Red Hat: Using SELinux",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index"
+      },
+      {
+        "title": "Linux performance analysis in 60,000 milliseconds (Netflix Technology Blog)",
+        "url": "https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55"
+      },
+      {
+        "title": "Brendan Gregg: Linux performance",
+        "url": "https://www.brendangregg.com/linuxperf.html"
+      }
+    ]
+  },
+  {
+    "slug": "03-networking-dns-tls",
+    "title": "Networking, DNS, TLS, and packet paths",
+    "prerequisites": "Basic Linux command-line use (chapter 02). Binary numbers help for subnetting but are explained here.",
+    "path": "topics/03-networking-dns-tls/README.md",
+    "sources": [
+      {
+        "title": "RFC 791: Internet Protocol (IPv4)",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 8200: IPv6 specification",
+        "url": "https://www.rfc-editor.org/rfc/rfc8200"
+      },
+      {
+        "title": "RFC 1918: private address space",
+        "url": "https://www.rfc-editor.org/rfc/rfc1918"
+      },
+      {
+        "title": "RFC 4632: CIDR",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632"
+      },
+      {
+        "title": "RFC 9293: Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293"
+      },
+      {
+        "title": "RFC 1034: DNS concepts",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034"
+      },
+      {
+        "title": "RFC 1035: DNS implementation",
+        "url": "https://www.rfc-editor.org/rfc/rfc1035"
+      },
+      {
+        "title": "RFC 2308: negative caching of DNS queries",
+        "url": "https://www.rfc-editor.org/rfc/rfc2308"
+      },
+      {
+        "title": "RFC 8446: TLS 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      },
+      {
+        "title": "RFC 5280: X.509 certificates",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280"
+      },
+      {
+        "title": "RFC 9110: HTTP semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      },
+      {
+        "title": "RFC 9000: QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000"
+      },
+      {
+        "title": "RFC 9114: HTTP/3",
+        "url": "https://www.rfc-editor.org/rfc/rfc9114"
+      },
+      {
+        "title": "tcpdump manual",
+        "url": "https://www.tcpdump.org/manpages/tcpdump.1.html"
+      }
+    ]
+  },
+  {
+    "slug": "04-git-collaboration",
+    "title": "Git, collaboration, and repository governance",
+    "prerequisites": "Basic terminal use. Install Git and configure your name and email (section 3).",
+    "path": "topics/04-git-collaboration/README.md",
+    "sources": [
+      {
+        "title": "Pro Git book",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "title": "Git reference documentation",
+        "url": "https://git-scm.com/docs"
+      },
+      {
+        "title": "Pro Git: Git internals",
+        "url": "https://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain"
+      },
+      {
+        "title": "GitHub: about protected branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "title": "GitHub: about rulesets",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+      },
+      {
+        "title": "GitHub: about code owners",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+      },
+      {
+        "title": "GitLab: protected branches",
+        "url": "https://docs.gitlab.com/user/project/repository/branches/protected/"
+      },
+      {
+        "title": "git-filter-repo",
+        "url": "https://github.com/newren/git-filter-repo"
+      },
+      {
+        "title": "Conventional Commits",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+      },
+      {
+        "title": "Semantic Versioning",
+        "url": "https://semver.org/"
+      },
+      {
+        "title": "Git LFS",
+        "url": "https://git-lfs.com/"
+      },
+      {
+        "title": "pre-commit framework",
+        "url": "https://pre-commit.com/"
+      },
+      {
+        "title": "Gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks"
+      }
+    ]
+  },
+  {
+    "slug": "05-scripting-automation",
+    "title": "Shell, Python, Go, and automation design",
+    "prerequisites": "Linux processes, files, and exit codes (chapter 02). Some programming experience helps but is not required for the shell sections.",
+    "path": "topics/05-scripting-automation/README.md",
+    "sources": [
+      {
+        "title": "GNU Bash manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "title": "ShellCheck",
+        "url": "https://www.shellcheck.net/"
+      },
+      {
+        "title": "Google Shell Style Guide",
+        "url": "https://google.github.io/styleguide/shellguide.html"
+      },
+      {
+        "title": "jq manual",
+        "url": "https://jqlang.github.io/jq/manual/"
+      },
+      {
+        "title": "bats-core testing framework",
+        "url": "https://github.com/bats-core/bats-core"
+      },
+      {
+        "title": "Python subprocess documentation",
+        "url": "https://docs.python.org/3/library/subprocess.html"
+      },
+      {
+        "title": "Python logging HOWTO",
+        "url": "https://docs.python.org/3/howto/logging.html"
+      },
+      {
+        "title": "Python packaging user guide",
+        "url": "https://packaging.python.org/en/latest/"
+      },
+      {
+        "title": "Go context package",
+        "url": "https://pkg.go.dev/context"
+      },
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "title": "AWS Builders' Library: timeouts, retries, and backoff with jitter",
+        "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+      }
+    ]
+  },
+  {
+    "slug": "06-builds-artifacts-dependencies",
+    "title": "Build systems, dependencies, and artifact management",
+    "prerequisites": "Git basics (chapter 04) and some experience running a build or package manager.",
+    "path": "topics/06-builds-artifacts-dependencies/README.md",
+    "sources": [
+      {
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      },
+      {
+        "title": "The Twelve-Factor App: config",
+        "url": "https://12factor.net/config"
+      },
+      {
+        "title": "npm ci",
+        "url": "https://docs.npmjs.com/cli/commands/npm-ci"
+      },
+      {
+        "title": "Python packaging user guide",
+        "url": "https://packaging.python.org/en/latest/"
+      },
+      {
+        "title": "pip secure installs (hash-checking mode)",
+        "url": "https://pip.pypa.io/en/stable/topics/secure-installs/"
+      },
+      {
+        "title": "Go modules reference",
+        "url": "https://go.dev/ref/mod"
+      },
+      {
+        "title": "Maven: introduction to the dependency mechanism",
+        "url": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+      },
+      {
+        "title": "Gradle: dependency locking",
+        "url": "https://docs.gradle.org/current/userguide/dependency_locking.html"
+      },
+      {
+        "title": "Reproducible Builds documentation",
+        "url": "https://reproducible-builds.org/docs/"
+      },
+      {
+        "title": "SOURCE_DATE_EPOCH specification",
+        "url": "https://reproducible-builds.org/specs/source-date-epoch/"
+      },
+      {
+        "title": "SLSA specifications",
+        "url": "https://slsa.dev/spec/"
+      },
+      {
+        "title": "CycloneDX",
+        "url": "https://cyclonedx.org/"
+      },
+      {
+        "title": "SPDX",
+        "url": "https://spdx.dev/"
+      },
+      {
+        "title": "GitHub Dependabot options reference",
+        "url": "https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference"
+      },
+      {
+        "title": "Renovate documentation",
+        "url": "https://docs.renovatebot.com/"
+      }
+    ]
+  },
+  {
+    "slug": "07-containers-docker",
+    "title": "Containers, Docker, OCI, and runtime security",
+    "prerequisites": "Linux processes, permissions, namespaces, and cgroups (chapter 02); basic networking (chapter 03). Install Docker or Podman in a VM or on your laptop for the labs.",
+    "path": "topics/07-containers-docker/README.md",
+    "sources": [
+      {
+        "title": "Docker build best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      {
+        "title": "Docker build secrets",
+        "url": "https://docs.docker.com/build/building/secrets/"
+      },
+      {
+        "title": "BuildKit",
+        "url": "https://docs.docker.com/build/buildkit/"
+      },
+      {
+        "title": "Multi-platform builds",
+        "url": "https://docs.docker.com/build/building/multi-platform/"
+      },
+      {
+        "title": "Docker Compose",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "title": "Docker Engine security",
+        "url": "https://docs.docker.com/engine/security/"
+      },
+      {
+        "title": "Docker rootless mode",
+        "url": "https://docs.docker.com/engine/security/rootless/"
+      },
+      {
+        "title": "OCI image specification",
+        "url": "https://github.com/opencontainers/image-spec"
+      },
+      {
+        "title": "OCI runtime specification",
+        "url": "https://github.com/opencontainers/runtime-spec"
+      },
+      {
+        "title": "Kubernetes: container runtimes",
+        "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/"
+      },
+      {
+        "title": "crictl user guide",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/"
+      },
+      {
+        "title": "Podman documentation",
+        "url": "https://docs.podman.io/"
+      },
+      {
+        "title": "gVisor documentation",
+        "url": "https://gvisor.dev/docs/"
+      }
+    ]
+  },
+  {
+    "slug": "08-kubernetes-fundamentals",
+    "title": "Kubernetes fundamentals and workload modeling",
+    "prerequisites": "Containers (chapter 07), Linux processes and cgroups (chapter 02), basic networking (chapter 03), and YAML. For labs, install kubectl and kind (Kubernetes in Docker).",
+    "path": "topics/08-kubernetes-fundamentals/README.md",
+    "sources": [
+      {
+        "title": "Kubernetes components",
+        "url": "https://kubernetes.io/docs/concepts/overview/components/"
+      },
+      {
+        "title": "Kubernetes objects",
+        "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/"
+      },
+      {
+        "title": "Workload resources",
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/"
+      },
+      {
+        "title": "Pod lifecycle",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "title": "Sidecar containers",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+      },
+      {
+        "title": "Liveness, readiness, and startup probes",
+        "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"
+      },
+      {
+        "title": "Resource management for pods and containers",
+        "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "title": "Assigning pods to nodes",
+        "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+      },
+      {
+        "title": "Taints and tolerations",
+        "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+      },
+      {
+        "title": "Pod topology spread constraints",
+        "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/"
+      },
+      {
+        "title": "Services",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "title": "ConfigMaps",
+        "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "title": "Kubernetes API concepts",
+        "url": "https://kubernetes.io/docs/reference/using-api/api-concepts/"
+      },
+      {
+        "title": "kubectl quick reference",
+        "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+      },
+      {
+        "title": "Debug pods",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+      },
+      {
+        "title": "kind quick start",
+        "url": "https://kind.sigs.k8s.io/docs/user/quick-start/"
+      }
+    ]
+  },
+  {
+    "slug": "09-kubernetes-production",
+    "title": "Kubernetes production operations",
+    "prerequisites": "Kubernetes fundamentals (chapter 08). Prometheus basics (chapter 26) help for the monitoring section.",
+    "path": "topics/09-kubernetes-production/README.md",
+    "sources": [
+      {
+        "title": "Disruptions and PodDisruptionBudgets",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/"
+      },
+      {
+        "title": "Specifying a disruption budget",
+        "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/"
+      },
+      {
+        "title": "Safely drain a node",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/"
+      },
+      {
+        "title": "Version skew policy",
+        "url": "https://kubernetes.io/releases/version-skew-policy/"
+      },
+      {
+        "title": "Deprecated API migration guide",
+        "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/"
+      },
+      {
+        "title": "Considerations for large clusters",
+        "url": "https://kubernetes.io/docs/setup/best-practices/cluster-large/"
+      },
+      {
+        "title": "API Priority and Fairness",
+        "url": "https://kubernetes.io/docs/concepts/cluster-administration/flow-control/"
+      },
+      {
+        "title": "Node-pressure eviction",
+        "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/"
+      },
+      {
+        "title": "Reserve compute resources for system daemons",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/"
+      },
+      {
+        "title": "Operating etcd clusters for Kubernetes",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
+      },
+      {
+        "title": "Auditing",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "title": "Pod Security Admission",
+        "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "title": "Using NodeLocal DNSCache",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/"
+      },
+      {
+        "title": "Velero documentation",
+        "url": "https://velero.io/docs/"
+      },
+      {
+        "title": "Cluster API",
+        "url": "https://cluster-api.sigs.k8s.io/"
+      },
+      {
+        "title": "OpenCost",
+        "url": "https://www.opencost.io/docs/"
+      }
+    ]
+  },
+  {
+    "slug": "10-helm-kustomize",
+    "title": "Helm, Kustomize, and configuration design",
+    "prerequisites": "Kubernetes objects and kubectl (chapter 08); Git (chapter 04). Install helm and kubectl (which includes Kustomize) for the labs.",
+    "path": "topics/10-helm-kustomize/README.md",
+    "sources": [
+      {
+        "title": "Helm documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "title": "Helm 4 overview",
+        "url": "https://helm.sh/docs/overview/"
+      },
+      {
+        "title": "Chart template guide",
+        "url": "https://helm.sh/docs/chart_template_guide/"
+      },
+      {
+        "title": "Chart best practices",
+        "url": "https://helm.sh/docs/chart_best_practices/"
+      },
+      {
+        "title": "Helm values files",
+        "url": "https://helm.sh/docs/chart_template_guide/values_files/"
+      },
+      {
+        "title": "Helm chart hooks",
+        "url": "https://helm.sh/docs/topics/charts_hooks/"
+      },
+      {
+        "title": "Using OCI-based registries with Helm",
+        "url": "https://helm.sh/docs/topics/registries/"
+      },
+      {
+        "title": "Kustomize with kubectl",
+        "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+      },
+      {
+        "title": "Kustomize reference",
+        "url": "https://kubectl.docs.kubernetes.io/references/kustomize/"
+      },
+      {
+        "title": "Server-side apply",
+        "url": "https://kubernetes.io/docs/reference/using-api/server-side-apply/"
+      },
+      {
+        "title": "kubeconform",
+        "url": "https://github.com/yannh/kubeconform"
+      },
+      {
+        "title": "chart-testing",
+        "url": "https://github.com/helm/chart-testing"
+      },
+      {
+        "title": "helm-unittest",
+        "url": "https://github.com/helm-unittest/helm-unittest"
+      }
+    ]
+  },
+  {
+    "slug": "11-ci-cd-design",
+    "title": "CI/CD architecture and pipeline design",
+    "prerequisites": "Git (chapter 04), builds and artifacts (chapter 06). Familiarity with one CI system helps; chapters 12 and 13 cover GitHub Actions, GitLab CI, and Jenkins specifically.",
+    "path": "topics/11-ci-cd-design/README.md",
+    "sources": [
+      {
+        "title": "DORA: continuous delivery",
+        "url": "https://dora.dev/capabilities/continuous-delivery/"
+      },
+      {
+        "title": "DORA: continuous integration",
+        "url": "https://dora.dev/capabilities/continuous-integration/"
+      },
+      {
+        "title": "Martin Fowler: Continuous Integration",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "title": "OWASP Top 10 CI/CD Security Risks",
+        "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/"
+      },
+      {
+        "title": "SLSA specifications",
+        "url": "https://slsa.dev/spec/"
+      },
+      {
+        "title": "GitHub Actions: secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      },
+      {
+        "title": "GitHub Actions: OpenID Connect",
+        "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+      },
+      {
+        "title": "GitLab: pipeline architecture",
+        "url": "https://docs.gitlab.com/ci/pipelines/pipeline_architectures/"
+      },
+      {
+        "title": "Google Testing Blog: flaky tests at Google",
+        "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html"
+      }
+    ]
+  },
+  {
+    "slug": "12-github-actions",
+    "title": "GitHub Actions and secure workflow engineering",
+    "prerequisites": "CI/CD principles (chapter 11) and Git with GitHub pull requests (chapter 04).",
+    "path": "topics/12-github-actions/README.md",
+    "sources": [
+      {
+        "title": "Workflow syntax",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "title": "Events that trigger workflows",
+        "url": "https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows"
+      },
+      {
+        "title": "Contexts reference",
+        "url": "https://docs.github.com/en/actions/learn-github-actions/contexts"
+      },
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      },
+      {
+        "title": "Workflow dependency lockfiles",
+        "url": "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles"
+      },
+      {
+        "title": "OpenID Connect in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+      },
+      {
+        "title": "Reusing workflows",
+        "url": "https://docs.github.com/en/actions/using-workflows/reusing-workflows"
+      },
+      {
+        "title": "Managing environments for deployment",
+        "url": "https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment"
+      },
+      {
+        "title": "Artifact attestations",
+        "url": "https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds"
+      },
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners-with-actions-runner-controller/about-actions-runner-controller"
+      },
+      {
+        "title": "Dependabot version updates for actions",
+        "url": "https://docs.github.com/en/code-security/dependabot/working-with-dependabot/keeping-your-actions-up-to-date-with-dependabot"
+      }
+    ]
+  },
+  {
+    "slug": "13-gitlab-jenkins",
+    "title": "GitLab CI/CD, Jenkins, and delivery-platform choices",
+    "prerequisites": "CI/CD design (chapter 11). GitHub Actions (chapter 12) helps for comparison but is not required.",
+    "path": "topics/13-gitlab-jenkins/README.md",
+    "sources": [
+      {
+        "title": "GitLab CI/CD YAML reference",
+        "url": "https://docs.gitlab.com/ci/yaml/"
+      },
+      {
+        "title": "GitLab: workflow rules",
+        "url": "https://docs.gitlab.com/ci/yaml/workflow/"
+      },
+      {
+        "title": "GitLab: CI/CD components",
+        "url": "https://docs.gitlab.com/ci/components/"
+      },
+      {
+        "title": "GitLab: OpenID Connect ID tokens",
+        "url": "https://docs.gitlab.com/ci/secrets/id_token_authentication/"
+      },
+      {
+        "title": "GitLab Runner executors",
+        "url": "https://docs.gitlab.com/runner/executors/"
+      },
+      {
+        "title": "GitLab Runner security",
+        "url": "https://docs.gitlab.com/runner/security/"
+      },
+      {
+        "title": "Jenkins Pipeline documentation",
+        "url": "https://www.jenkins.io/doc/book/pipeline/"
+      },
+      {
+        "title": "Jenkins: extending with shared libraries",
+        "url": "https://www.jenkins.io/doc/book/pipeline/shared-libraries/"
+      },
+      {
+        "title": "Jenkins controller isolation",
+        "url": "https://www.jenkins.io/doc/book/security/controller-isolation/"
+      },
+      {
+        "title": "Securing Jenkins",
+        "url": "https://www.jenkins.io/doc/book/security/"
+      },
+      {
+        "title": "Jenkins Configuration as Code",
+        "url": "https://www.jenkins.io/projects/jcasc/"
+      },
+      {
+        "title": "Jenkins LTS release line",
+        "url": "https://www.jenkins.io/download/lts/"
+      },
+      {
+        "title": "GitHub Actions Importer",
+        "url": "https://docs.github.com/en/actions/migrating-to-github-actions/automated-migrations/automating-migration-with-github-actions-importer"
+      }
+    ]
+  },
+  {
+    "slug": "14-release-engineering",
+    "title": "Release engineering, progressive delivery, and migrations",
+    "prerequisites": "CI/CD design (chapter 11), Kubernetes Deployments and probes (chapter 08), and basic SQL for the migration sections.",
+    "path": "topics/14-release-engineering/README.md",
+    "sources": [
+      {
+        "title": "Argo Rollouts concepts",
+        "url": "https://argo-rollouts.readthedocs.io/en/stable/concepts/"
+      },
+      {
+        "title": "Argo Rollouts analysis",
+        "url": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/"
+      },
+      {
+        "title": "Flagger documentation",
+        "url": "https://docs.flagger.app/"
+      },
+      {
+        "title": "Google SRE book: release engineering",
+        "url": "https://sre.google/sre-book/release-engineering/"
+      },
+      {
+        "title": "Google SRE workbook: canarying releases",
+        "url": "https://sre.google/workbook/canarying-releases/"
+      },
+      {
+        "title": "AWS Builders' Library: automating safe, hands-off deployments",
+        "url": "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments"
+      },
+      {
+        "title": "OpenFeature specification",
+        "url": "https://openfeature.dev/specification/"
+      },
+      {
+        "title": "Martin Fowler: feature toggles",
+        "url": "https://martinfowler.com/articles/feature-toggles.html"
+      },
+      {
+        "title": "PostgreSQL: ALTER TABLE",
+        "url": "https://www.postgresql.org/docs/current/sql-altertable.html"
+      },
+      {
+        "title": "PostgreSQL: building indexes concurrently",
+        "url": "https://www.postgresql.org/docs/current/sql-createindex.html#SQL-CREATEINDEX-CONCURRENTLY"
+      },
+      {
+        "title": "gh-ost online schema migration",
+        "url": "https://github.com/github/gh-ost"
+      }
+    ]
+  },
+  {
+    "slug": "15-gitops",
+    "title": "GitOps, Argo CD, Flux, and reconciliation ownership",
+    "prerequisites": "Git (chapter 04), Kubernetes (chapter 08), Helm or Kustomize (chapter 10), and CI/CD concepts (chapter 11).",
+    "path": "topics/15-gitops/README.md",
+    "sources": [
+      {
+        "title": "OpenGitOps principles",
+        "url": "https://opengitops.dev/"
+      },
+      {
+        "title": "Argo CD documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      },
+      {
+        "title": "Argo CD: automated sync policy",
+        "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"
+      },
+      {
+        "title": "Argo CD: sync phases and waves",
+        "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "title": "Argo CD: ApplicationSet",
+        "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/"
+      },
+      {
+        "title": "Argo CD: security considerations",
+        "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/security/"
+      },
+      {
+        "title": "Flux concepts",
+        "url": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "title": "Flux: Kustomization API",
+        "url": "https://fluxcd.io/flux/components/kustomize/kustomizations/"
+      },
+      {
+        "title": "Flux: image update automation",
+        "url": "https://fluxcd.io/flux/guides/image-update/"
+      },
+      {
+        "title": "Flux: managing secrets with SOPS",
+        "url": "https://fluxcd.io/flux/guides/mozilla-sops/"
+      },
+      {
+        "title": "SOPS",
+        "url": "https://getsops.io/docs/"
+      },
+      {
+        "title": "Sealed Secrets",
+        "url": "https://github.com/bitnami-labs/sealed-secrets"
+      },
+      {
+        "title": "External Secrets Operator",
+        "url": "https://external-secrets.io/latest/"
+      },
+      {
+        "title": "Kargo documentation",
+        "url": "https://docs.kargo.io/"
+      }
+    ]
+  },
+  {
+    "slug": "16-terraform-opentofu-iac",
+    "title": "Infrastructure as code: Terraform, OpenTofu, and lifecycle",
+    "prerequisites": "Git (chapter 04), basic cloud concepts (chapter 18), and identity and access basics (chapter 22). No cloud account is needed for the core labs.",
+    "path": "topics/16-terraform-opentofu-iac/README.md",
+    "sources": [
+      {
+        "title": "Terraform language documentation",
+        "url": "https://developer.hashicorp.com/terraform/language"
+      },
+      {
+        "title": "Terraform CLI documentation",
+        "url": "https://developer.hashicorp.com/terraform/cli"
+      },
+      {
+        "title": "Terraform S3 backend",
+        "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+      },
+      {
+        "title": "Terraform: refactoring with moved blocks",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+      },
+      {
+        "title": "Terraform: import",
+        "url": "https://developer.hashicorp.com/terraform/language/import"
+      },
+      {
+        "title": "Terraform: tests",
+        "url": "https://developer.hashicorp.com/terraform/language/tests"
+      },
+      {
+        "title": "Terraform: dependency lock file",
+        "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+      },
+      {
+        "title": "OpenTofu documentation",
+        "url": "https://opentofu.org/docs/"
+      },
+      {
+        "title": "OpenTofu: what's new",
+        "url": "https://opentofu.org/docs/intro/whats-new/"
+      },
+      {
+        "title": "OpenTofu: state and plan encryption",
+        "url": "https://opentofu.org/docs/language/state/encryption/"
+      },
+      {
+        "title": "OpenTofu: ephemeral resources",
+        "url": "https://opentofu.org/docs/language/ephemerality/ephemeral-resources/"
+      },
+      {
+        "title": "OpenTofu: migration guide",
+        "url": "https://opentofu.org/docs/intro/migration/"
+      },
+      {
+        "title": "TFLint",
+        "url": "https://github.com/terraform-linters/tflint"
+      },
+      {
+        "title": "Conftest",
+        "url": "https://www.conftest.dev/"
+      },
+      {
+        "title": "Checkov",
+        "url": "https://www.checkov.io/"
+      },
+      {
+        "title": "Terratest",
+        "url": "https://terratest.gruntwork.io/"
+      },
+      {
+        "title": "Atlantis",
+        "url": "https://www.runatlantis.io/"
+      }
+    ]
+  },
+  {
+    "slug": "17-ansible-packer",
+    "title": "Configuration management, Ansible, Packer, and machine images",
+    "prerequisites": "Linux administration and SSH (chapter 02), YAML, and the infrastructure-as-code workflow (chapter 16).",
+    "path": "topics/17-ansible-packer/README.md",
+    "sources": [
+      {
+        "title": "Ansible documentation",
+        "url": "https://docs.ansible.com/projects/ansible/latest/index.html"
+      },
+      {
+        "title": "Ansible: playbook guide",
+        "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/index.html"
+      },
+      {
+        "title": "Ansible: using variables and precedence",
+        "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_variables.html"
+      },
+      {
+        "title": "Ansible: check mode and diff mode",
+        "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html"
+      },
+      {
+        "title": "Ansible: inventory guide",
+        "url": "https://docs.ansible.com/projects/ansible/latest/inventory_guide/index.html"
+      },
+      {
+        "title": "Ansible: Vault guide",
+        "url": "https://docs.ansible.com/projects/ansible/latest/vault_guide/index.html"
+      },
+      {
+        "title": "ansible-lint",
+        "url": "https://github.com/ansible/ansible-lint"
+      },
+      {
+        "title": "Molecule",
+        "url": "https://github.com/ansible/molecule"
+      },
+      {
+        "title": "AWX",
+        "url": "https://github.com/ansible/awx"
+      },
+      {
+        "title": "Packer documentation",
+        "url": "https://developer.hashicorp.com/packer/docs"
+      },
+      {
+        "title": "Packer: Amazon EBS builder",
+        "url": "https://developer.hashicorp.com/packer/integrations/hashicorp/amazon/latest/components/builder/ebs"
+      },
+      {
+        "title": "Packer: Docker builder",
+        "url": "https://developer.hashicorp.com/packer/integrations/hashicorp/docker/latest/components/builder/docker"
+      },
+      {
+        "title": "cloud-init documentation",
+        "url": "https://cloudinit.readthedocs.io/en/latest/"
+      }
+    ]
+  },
+  {
+    "slug": "18-cloud-architecture",
+    "title": "Cloud foundations, landing zones, and shared responsibility",
+    "prerequisites": "Networking basics (chapter 03), Linux basics (chapter 02), and the idea of infrastructure as code (chapter 16).",
+    "path": "topics/18-cloud-architecture/README.md",
+    "sources": [
+      {
+        "title": "NIST SP 800-145: The NIST definition of cloud computing",
+        "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+      },
+      {
+        "title": "AWS shared responsibility model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "Azure: shared responsibility in the cloud",
+        "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
+      },
+      {
+        "title": "Google Cloud: shared responsibilities and shared fate",
+        "url": "https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate"
+      },
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "title": "Azure Well-Architected Framework",
+        "url": "https://learn.microsoft.com/en-us/azure/well-architected/"
+      },
+      {
+        "title": "Google Cloud Well-Architected Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "title": "Organizing your AWS environment using multiple accounts",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html"
+      },
+      {
+        "title": "AWS Organizations: service control policies",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      },
+      {
+        "title": "AWS Control Tower",
+        "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      },
+      {
+        "title": "Azure landing zones (Cloud Adoption Framework)",
+        "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/"
+      },
+      {
+        "title": "Google Cloud enterprise foundations blueprint",
+        "url": "https://cloud.google.com/architecture/security-foundations"
+      }
+    ]
+  },
+  {
+    "slug": "19-aws",
+    "title": "AWS operations and architecture",
+    "prerequisites": "Cloud foundations (chapter 18), networking (chapter 03), and Linux basics (chapter 02). An AWS sandbox account with a budget alert is needed for the hands-on labs; several labs run without one.",
+    "path": "topics/19-aws/README.md",
+    "sources": [
+      {
+        "title": "AWS CLI user guide",
+        "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+      },
+      {
+        "title": "IAM policy evaluation logic",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      },
+      {
+        "title": "IAM Identity Center",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      },
+      {
+        "title": "IAM Access Analyzer",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+      },
+      {
+        "title": "Amazon VPC user guide",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      },
+      {
+        "title": "Amazon EC2: instance metadata service",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html"
+      },
+      {
+        "title": "Application Load Balancer troubleshooting",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
+      },
+      {
+        "title": "Amazon S3 user guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "title": "Amazon RDS Multi-AZ deployments",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      },
+      {
+        "title": "DynamoDB best practices",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+      },
+      {
+        "title": "Amazon SQS developer guide",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "CloudWatch Logs Insights query syntax",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+      },
+      {
+        "title": "AWS Systems Manager Session Manager",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+      },
+      {
+        "title": "AWS Well-Architected reliability pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      },
+      {
+        "title": "Building a data perimeter on AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/building-a-data-perimeter-on-aws.html"
+      },
+      {
+        "title": "AWS shared responsibility model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ]
+  },
+  {
+    "slug": "20-azure",
+    "title": "Azure operations and architecture",
+    "prerequisites": "Cloud foundations (chapter 18), networking (chapter 03), and identity basics (chapter 22). An Azure sandbox subscription with a budget alert is needed for most labs.",
+    "path": "topics/20-azure/README.md",
+    "sources": [
+      {
+        "title": "Azure Resource Manager overview",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
+      },
+      {
+        "title": "Azure CLI documentation",
+        "url": "https://learn.microsoft.com/en-us/cli/azure/"
+      },
+      {
+        "title": "Azure RBAC overview",
+        "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+      },
+      {
+        "title": "Managed identities for Azure resources",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+      },
+      {
+        "title": "Workload identity federation",
+        "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation"
+      },
+      {
+        "title": "Azure Policy overview",
+        "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+      },
+      {
+        "title": "Azure landing zones",
+        "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/"
+      },
+      {
+        "title": "Network security groups",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+      },
+      {
+        "title": "Private endpoint DNS configuration",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns"
+      },
+      {
+        "title": "Azure Storage redundancy",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+      },
+      {
+        "title": "Key Vault: Azure RBAC guide",
+        "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide"
+      },
+      {
+        "title": "AKS best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/aks/best-practices"
+      },
+      {
+        "title": "Azure Container Apps overview",
+        "url": "https://learn.microsoft.com/en-us/azure/container-apps/overview"
+      },
+      {
+        "title": "Log queries in Azure Monitor (KQL)",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview"
+      },
+      {
+        "title": "Azure Resource Graph",
+        "url": "https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview"
+      },
+      {
+        "title": "Bicep documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview"
+      },
+      {
+        "title": "Azure Well-Architected Framework",
+        "url": "https://learn.microsoft.com/en-us/azure/well-architected/"
+      }
+    ]
+  },
+  {
+    "slug": "21-google-cloud",
+    "title": "Google Cloud operations and architecture",
+    "prerequisites": "Cloud foundations (chapter 18), networking (chapter 03), and identity basics (chapter 22). A Google Cloud project with billing and a budget alert is needed for most labs.",
+    "path": "topics/21-google-cloud/README.md",
+    "sources": [
+      {
+        "title": "Resource hierarchy",
+        "url": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+      },
+      {
+        "title": "gcloud CLI overview",
+        "url": "https://docs.cloud.google.com/sdk/gcloud"
+      },
+      {
+        "title": "IAM overview",
+        "url": "https://docs.cloud.google.com/iam/docs/overview"
+      },
+      {
+        "title": "Workload Identity Federation",
+        "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation"
+      },
+      {
+        "title": "Organization Policy Service",
+        "url": "https://docs.cloud.google.com/resource-manager/docs/organization-policy/overview"
+      },
+      {
+        "title": "VPC networks",
+        "url": "https://docs.cloud.google.com/vpc/docs/vpc"
+      },
+      {
+        "title": "Shared VPC",
+        "url": "https://docs.cloud.google.com/vpc/docs/shared-vpc"
+      },
+      {
+        "title": "VPC Service Controls",
+        "url": "https://docs.cloud.google.com/vpc-service-controls/docs/overview"
+      },
+      {
+        "title": "Cloud Load Balancing overview",
+        "url": "https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview"
+      },
+      {
+        "title": "What is Cloud Run",
+        "url": "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run"
+      },
+      {
+        "title": "GKE Autopilot overview",
+        "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview"
+      },
+      {
+        "title": "Cloud Storage soft delete",
+        "url": "https://docs.cloud.google.com/storage/docs/soft-delete"
+      },
+      {
+        "title": "Cloud SQL high availability",
+        "url": "https://docs.cloud.google.com/sql/docs/postgres/high-availability"
+      },
+      {
+        "title": "Pub/Sub exactly-once delivery",
+        "url": "https://docs.cloud.google.com/pubsub/docs/exactly-once-delivery"
+      },
+      {
+        "title": "Cloud Audit Logs",
+        "url": "https://docs.cloud.google.com/logging/docs/audit"
+      },
+      {
+        "title": "Google Cloud Well-Architected Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "title": "Infrastructure reliability guide",
+        "url": "https://docs.cloud.google.com/architecture/infra-reliability-guide"
+      }
+    ]
+  },
+  {
+    "slug": "22-iam-secrets",
+    "title": "IAM, workload identity, secrets, and key management",
+    "prerequisites": "Linux and networking basics (chapters 02 and 03), and the cloud chapters (18–21) for context. The labs need Python 3; some need Docker or a kind cluster.",
+    "path": "topics/22-iam-secrets/README.md",
+    "sources": [
+      {
+        "title": "NIST SP 800-63B-4: Authentication and authenticator management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      },
+      {
+        "title": "RFC 6749: The OAuth 2.0 authorization framework",
+        "url": "https://www.rfc-editor.org/rfc/rfc6749"
+      },
+      {
+        "title": "RFC 9700: Best current practice for OAuth 2.0 security",
+        "url": "https://www.rfc-editor.org/rfc/rfc9700"
+      },
+      {
+        "title": "RFC 7636: Proof Key for Code Exchange (PKCE)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7636"
+      },
+      {
+        "title": "OpenID Connect Core 1.0",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      },
+      {
+        "title": "RFC 7519: JSON Web Token",
+        "url": "https://www.rfc-editor.org/rfc/rfc7519"
+      },
+      {
+        "title": "RFC 8725: JSON Web Token best current practices",
+        "url": "https://www.rfc-editor.org/rfc/rfc8725"
+      },
+      {
+        "title": "SPIFFE overview",
+        "url": "https://spiffe.io/docs/latest/spiffe-about/overview/"
+      },
+      {
+        "title": "GitHub Actions: OpenID Connect",
+        "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+      },
+      {
+        "title": "AWS IAM security best practices",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      },
+      {
+        "title": "Google Cloud Workload Identity Federation",
+        "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation"
+      },
+      {
+        "title": "Kubernetes Secrets",
+        "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+      },
+      {
+        "title": "Kubernetes: good practices for Secrets",
+        "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      },
+      {
+        "title": "Kubernetes RBAC authorization",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      },
+      {
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      },
+      {
+        "title": "OWASP Password Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      },
+      {
+        "title": "NIST SP 800-57 Part 1: Recommendation for key management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      },
+      {
+        "title": "Vault concepts",
+        "url": "https://developer.hashicorp.com/vault/docs/concepts"
+      }
+    ]
+  },
+  {
+    "slug": "23-devsecops-supply-chain",
+    "title": "DevSecOps and software supply-chain security",
+    "prerequisites": "Builds and artifacts (chapter 06), containers (chapter 07), CI/CD (chapters 11 and 12), and identity basics (chapter 22).",
+    "path": "topics/23-devsecops-supply-chain/README.md",
+    "sources": [
+      {
+        "title": "SLSA v1.2 specification",
+        "url": "https://slsa.dev/spec/v1.2/"
+      },
+      {
+        "title": "Sigstore: verifying signatures with cosign",
+        "url": "https://docs.sigstore.dev/cosign/verifying/verify/"
+      },
+      {
+        "title": "NIST Secure Software Development Framework",
+        "url": "https://csrc.nist.gov/Projects/ssdf"
+      },
+      {
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "title": "OWASP SAMM",
+        "url": "https://owaspsamm.org/"
+      },
+      {
+        "title": "OpenSSF Scorecard",
+        "url": "https://scorecard.dev/"
+      },
+      {
+        "title": "in-toto",
+        "url": "https://in-toto.io/"
+      },
+      {
+        "title": "SPDX",
+        "url": "https://spdx.dev/"
+      },
+      {
+        "title": "CycloneDX",
+        "url": "https://cyclonedx.org/"
+      },
+      {
+        "title": "OpenVEX",
+        "url": "https://openvex.dev/"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "FIRST EPSS",
+        "url": "https://www.first.org/epss/"
+      },
+      {
+        "title": "FIRST CVSS v4.0",
+        "url": "https://www.first.org/cvss/v4-0/"
+      },
+      {
+        "title": "Kyverno documentation",
+        "url": "https://kyverno.io/docs/"
+      },
+      {
+        "title": "EU Cyber Resilience Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"
+      }
+    ]
+  },
+  {
+    "slug": "24-policy-security-governance",
+    "title": "Policy as code, threat modeling, and security governance",
+    "prerequisites": "Kubernetes basics (chapter 08), infrastructure as code (chapter 16), cloud guardrails (chapter 18), and identity (chapter 22). The labs use a kind cluster, OPA or Conftest, and Python.",
+    "path": "topics/24-policy-security-governance/README.md",
+    "sources": [
+      {
+        "title": "OPA policy language",
+        "url": "https://www.openpolicyagent.org/docs/policy-language"
+      },
+      {
+        "title": "OPA policy testing",
+        "url": "https://www.openpolicyagent.org/docs/policy-testing"
+      },
+      {
+        "title": "Conftest",
+        "url": "https://www.conftest.dev/"
+      },
+      {
+        "title": "Gatekeeper documentation",
+        "url": "https://open-policy-agent.github.io/gatekeeper/website/docs/"
+      },
+      {
+        "title": "Kyverno documentation",
+        "url": "https://kyverno.io/docs/"
+      },
+      {
+        "title": "Kubernetes admission controllers",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/"
+      },
+      {
+        "title": "Kubernetes ValidatingAdmissionPolicy",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+      },
+      {
+        "title": "Pod Security Admission",
+        "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "title": "Pod Security Standards",
+        "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+      },
+      {
+        "title": "OWASP threat modeling",
+        "url": "https://owasp.org/www-community/Threat_Modeling"
+      },
+      {
+        "title": "Threat Modeling Manifesto",
+        "url": "https://www.threatmodelingmanifesto.org/"
+      },
+      {
+        "title": "NIST SSDF publications",
+        "url": "https://csrc.nist.gov/Projects/ssdf/publications"
+      },
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CIS Controls",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    ]
+  },
+  {
+    "slug": "25-observability-opentelemetry",
+    "title": "Observability architecture and OpenTelemetry",
+    "prerequisites": "Linux and networking basics (chapters 02 and 03), containers and Kubernetes basics (chapters 07 and 08), and some Python for the labs.",
+    "path": "topics/25-observability-opentelemetry/README.md",
+    "sources": [
+      {
+        "title": "OpenTelemetry concepts",
+        "url": "https://opentelemetry.io/docs/concepts/"
+      },
+      {
+        "title": "OpenTelemetry specification status",
+        "url": "https://opentelemetry.io/docs/specs/status/"
+      },
+      {
+        "title": "OpenTelemetry semantic conventions",
+        "url": "https://opentelemetry.io/docs/specs/semconv/"
+      },
+      {
+        "title": "OpenTelemetry Collector",
+        "url": "https://opentelemetry.io/docs/collector/"
+      },
+      {
+        "title": "Collector resiliency",
+        "url": "https://opentelemetry.io/docs/collector/resiliency/"
+      },
+      {
+        "title": "Collector deployment patterns",
+        "url": "https://opentelemetry.io/docs/collector/deployment/"
+      },
+      {
+        "title": "Sampling concepts",
+        "url": "https://opentelemetry.io/docs/concepts/sampling/"
+      },
+      {
+        "title": "OpenTelemetry Operator for Kubernetes",
+        "url": "https://opentelemetry.io/docs/platforms/kubernetes/operator/"
+      },
+      {
+        "title": "SDK environment variables",
+        "url": "https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/"
+      },
+      {
+        "title": "W3C Trace Context",
+        "url": "https://www.w3.org/TR/trace-context/"
+      },
+      {
+        "title": "W3C Baggage",
+        "url": "https://www.w3.org/TR/baggage/"
+      },
+      {
+        "title": "Google SRE book: monitoring distributed systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  {
+    "slug": "26-prometheus-grafana",
+    "title": "Metrics, PromQL, Prometheus, and Grafana",
+    "prerequisites": "Observability concepts (chapter 25), Kubernetes basics (chapter 08), and YAML. The labs use Docker Compose (Project 5), Python, and optionally a kind cluster.",
+    "path": "topics/26-prometheus-grafana/README.md",
+    "sources": [
+      {
+        "title": "Prometheus overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "title": "Prometheus metric and label naming",
+        "url": "https://prometheus.io/docs/practices/naming/"
+      },
+      {
+        "title": "Prometheus instrumentation practices",
+        "url": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "title": "Prometheus histograms and summaries",
+        "url": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "title": "PromQL basics",
+        "url": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      },
+      {
+        "title": "PromQL functions",
+        "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "title": "Recording rules",
+        "url": "https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/"
+      },
+      {
+        "title": "Alerting rules",
+        "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+      },
+      {
+        "title": "Unit testing rules with promtool",
+        "url": "https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/"
+      },
+      {
+        "title": "Alertmanager configuration",
+        "url": "https://prometheus.io/docs/alerting/latest/configuration/"
+      },
+      {
+        "title": "Prometheus storage",
+        "url": "https://prometheus.io/docs/prometheus/latest/storage/"
+      },
+      {
+        "title": "Prometheus Operator",
+        "url": "https://prometheus-operator.dev/"
+      },
+      {
+        "title": "Grafana documentation",
+        "url": "https://grafana.com/docs/grafana/latest/"
+      },
+      {
+        "title": "Grafana provisioning",
+        "url": "https://grafana.com/docs/grafana/latest/administration/provisioning/"
+      }
+    ]
+  },
+  {
+    "slug": "27-logging-tracing-profiling",
+    "title": "Logging, tracing, profiling, and eBPF",
+    "prerequisites": "Observability concepts and OpenTelemetry (chapter 25), Linux basics (chapter 02), and some Python for the labs.",
+    "path": "topics/27-logging-tracing-profiling/README.md",
+    "sources": [
+      {
+        "title": "OpenTelemetry logs",
+        "url": "https://opentelemetry.io/docs/concepts/signals/logs/"
+      },
+      {
+        "title": "OpenTelemetry traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "title": "OpenTelemetry Collector filelog receiver",
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver"
+      },
+      {
+        "title": "Fluent Bit documentation",
+        "url": "https://docs.fluentbit.io/manual/"
+      },
+      {
+        "title": "Vector documentation",
+        "url": "https://vector.dev/docs/"
+      },
+      {
+        "title": "Grafana Loki: LogQL",
+        "url": "https://grafana.com/docs/loki/latest/query/"
+      },
+      {
+        "title": "Grafana Tempo: TraceQL",
+        "url": "https://grafana.com/docs/tempo/latest/traceql/"
+      },
+      {
+        "title": "Jaeger documentation",
+        "url": "https://www.jaegertracing.io/docs/"
+      },
+      {
+        "title": "Brendan Gregg: flame graphs",
+        "url": "https://www.brendangregg.com/flamegraphs.html"
+      },
+      {
+        "title": "Go diagnostics and pprof",
+        "url": "https://go.dev/doc/diagnostics"
+      },
+      {
+        "title": "py-spy",
+        "url": "https://github.com/benfred/py-spy"
+      },
+      {
+        "title": "Linux kernel BPF documentation",
+        "url": "https://docs.kernel.org/bpf/"
+      },
+      {
+        "title": "BCC tools",
+        "url": "https://github.com/iovisor/bcc"
+      },
+      {
+        "title": "bpftrace",
+        "url": "https://github.com/bpftrace/bpftrace"
+      }
+    ]
+  },
+  {
+    "slug": "28-sre-slos-error-budgets",
+    "title": "SRE, SLIs, SLOs, and error budgets",
+    "prerequisites": "Metrics and PromQL (chapter 26) and observability basics (chapter 25). Basic arithmetic with percentages.",
+    "path": "topics/28-sre-slos-error-budgets/README.md",
+    "sources": [
+      {
+        "title": "Google SRE book: service level objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      },
+      {
+        "title": "Google SRE book: embracing risk",
+        "url": "https://sre.google/sre-book/embracing-risk/"
+      },
+      {
+        "title": "Google SRE book: eliminating toil",
+        "url": "https://sre.google/sre-book/eliminating-toil/"
+      },
+      {
+        "title": "SRE workbook: implementing SLOs",
+        "url": "https://sre.google/workbook/implementing-slos/"
+      },
+      {
+        "title": "SRE workbook: alerting on SLOs",
+        "url": "https://sre.google/workbook/alerting-on-slos/"
+      },
+      {
+        "title": "SRE workbook: example error budget policy",
+        "url": "https://sre.google/workbook/error-budget-policy/"
+      },
+      {
+        "title": "The Art of SLOs (Google)",
+        "url": "https://sre.google/resources/practices-and-processes/art-of-slos/"
+      },
+      {
+        "title": "OpenSLO specification",
+        "url": "https://github.com/OpenSLO/OpenSLO"
+      },
+      {
+        "title": "Sloth",
+        "url": "https://sloth.dev/"
+      },
+      {
+        "title": "Pyrra",
+        "url": "https://github.com/pyrra-dev/pyrra"
+      }
+    ]
+  },
+  {
+    "slug": "29-incidents-oncall",
+    "title": "Incident response, on-call, and postmortems",
+    "prerequisites": "Monitoring and alerting basics (chapters 26 and 28). No special tools are needed; the labs use a text editor, Python, and the sample service.",
+    "path": "topics/29-incidents-oncall/README.md",
+    "sources": [
+      {
+        "title": "Google SRE book: managing incidents",
+        "url": "https://sre.google/sre-book/managing-incidents/"
+      },
+      {
+        "title": "Google SRE book: postmortem culture",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+      },
+      {
+        "title": "Google SRE book: being on-call",
+        "url": "https://sre.google/sre-book/being-on-call/"
+      },
+      {
+        "title": "SRE workbook: incident response",
+        "url": "https://sre.google/workbook/incident-response/"
+      },
+      {
+        "title": "SRE workbook: on-call",
+        "url": "https://sre.google/workbook/on-call/"
+      },
+      {
+        "title": "SRE workbook: postmortem culture",
+        "url": "https://sre.google/workbook/postmortem-culture/"
+      },
+      {
+        "title": "PagerDuty incident response documentation",
+        "url": "https://response.pagerduty.com/"
+      },
+      {
+        "title": "Atlassian incident management handbook",
+        "url": "https://www.atlassian.com/incident-management/handbook"
+      },
+      {
+        "title": "NIST SP 800-61 Rev. 3: incident response recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      },
+      {
+        "title": "Learning from Incidents community",
+        "url": "https://www.learningfromincidents.io/"
+      }
+    ]
+  },
+  {
+    "slug": "30-resilience-disaster-recovery",
+    "title": "Resilience, disaster recovery, and chaos engineering",
+    "prerequisites": "Cloud foundations (chapter 18), Kubernetes basics (chapter 08), and SLOs (chapter 28). The labs use Python, the sample projects, and optionally a kind cluster.",
+    "path": "topics/30-resilience-disaster-recovery/README.md",
+    "sources": [
+      {
+        "title": "AWS: disaster recovery options in the cloud",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+      },
+      {
+        "title": "Google Cloud: disaster recovery planning guide",
+        "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+      },
+      {
+        "title": "Azure Well-Architected Framework: reliability",
+        "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/"
+      },
+      {
+        "title": "Amazon Builders' Library: timeouts, retries, and backoff with jitter",
+        "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+      },
+      {
+        "title": "Google SRE book: addressing cascading failures",
+        "url": "https://sre.google/sre-book/addressing-cascading-failures/"
+      },
+      {
+        "title": "Google SRE book: testing for reliability",
+        "url": "https://sre.google/sre-book/testing-reliability/"
+      },
+      {
+        "title": "Metastable failures in distributed systems (HotOS 2021)",
+        "url": "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf"
+      },
+      {
+        "title": "Principles of Chaos Engineering",
+        "url": "https://principlesofchaos.org/"
+      },
+      {
+        "title": "Chaos Mesh documentation",
+        "url": "https://chaos-mesh.org/docs/"
+      },
+      {
+        "title": "LitmusChaos documentation",
+        "url": "https://docs.litmuschaos.io/"
+      },
+      {
+        "title": "AWS Fault Injection Service",
+        "url": "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html"
+      },
+      {
+        "title": "Azure Chaos Studio",
+        "url": "https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview"
+      }
+    ]
+  },
+  {
+    "slug": "31-performance-capacity",
+    "title": "Performance engineering, load testing, and capacity planning",
+    "prerequisites": "Metrics and PromQL (chapter 26), profiling (chapter 27), and Linux basics (chapter 02). The labs use Python, the sample service, and optionally k6 and Docker.",
+    "path": "topics/31-performance-capacity/README.md",
+    "sources": [
+      {
+        "title": "Google SRE book: handling overload",
+        "url": "https://sre.google/sre-book/handling-overload/"
+      },
+      {
+        "title": "SRE workbook: managing load",
+        "url": "https://sre.google/workbook/managing-load/"
+      },
+      {
+        "title": "The Tail at Scale (Dean and Barroso)",
+        "url": "https://research.google/pubs/the-tail-at-scale/"
+      },
+      {
+        "title": "Brendan Gregg: the USE method",
+        "url": "https://www.brendangregg.com/usemethod.html"
+      },
+      {
+        "title": "k6 documentation",
+        "url": "https://grafana.com/docs/k6/latest/"
+      },
+      {
+        "title": "k6: open and closed models",
+        "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/"
+      },
+      {
+        "title": "wrk2 and coordinated omission",
+        "url": "https://github.com/giltene/wrk2"
+      },
+      {
+        "title": "AWS Well-Architected: performance efficiency",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html"
+      },
+      {
+        "title": "Kubernetes: resource management for pods and containers",
+        "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "title": "Core Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  {
+    "slug": "32-databases-data-reliability",
+    "title": "Databases, caching, and data reliability",
+    "prerequisites": "Linux basics (chapter 02), SQL basics, and resilience concepts (chapter 30). The labs use Python's built-in SQLite and optionally PostgreSQL in Docker.",
+    "path": "topics/32-databases-data-reliability/README.md",
+    "sources": [
+      {
+        "title": "PostgreSQL: concurrency control (MVCC)",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      },
+      {
+        "title": "PostgreSQL: using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "title": "PostgreSQL: the statistics collector and monitoring views",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html"
+      },
+      {
+        "title": "PostgreSQL: routine vacuuming",
+        "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+      },
+      {
+        "title": "PostgreSQL: backup and restore",
+        "url": "https://www.postgresql.org/docs/current/backup.html"
+      },
+      {
+        "title": "PostgreSQL: continuous archiving and PITR",
+        "url": "https://www.postgresql.org/docs/current/continuous-archiving.html"
+      },
+      {
+        "title": "MySQL: InnoDB transaction isolation levels",
+        "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html"
+      },
+      {
+        "title": "PgBouncer",
+        "url": "https://www.pgbouncer.org/"
+      },
+      {
+        "title": "Patroni",
+        "url": "https://patroni.readthedocs.io/"
+      },
+      {
+        "title": "CloudNativePG",
+        "url": "https://cloudnative-pg.io/documentation/current/"
+      },
+      {
+        "title": "Redis persistence",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+      },
+      {
+        "title": "Valkey documentation",
+        "url": "https://valkey.io/docs/"
+      },
+      {
+        "title": "Use the Index, Luke",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "title": "Jepsen analyses of distributed databases",
+        "url": "https://jepsen.io/analyses"
+      }
+    ]
+  },
+  {
+    "slug": "33-distributed-systems-messaging",
+    "title": "Distributed systems, queues, streams, and consistency",
+    "prerequisites": "Networking (chapter 03), databases (chapter 32), and resilience patterns (chapter 30). The labs use Python and optionally Docker.",
+    "path": "topics/33-distributed-systems-messaging/README.md",
+    "sources": [
+      {
+        "title": "Apache Kafka documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "title": "Apache Kafka Docker quickstart",
+        "url": "https://kafka.apache.org/43/getting-started/docker/"
+      },
+      {
+        "title": "RabbitMQ reliability guide",
+        "url": "https://www.rabbitmq.com/docs/reliability"
+      },
+      {
+        "title": "RabbitMQ quorum queues",
+        "url": "https://www.rabbitmq.com/docs/quorum-queues"
+      },
+      {
+        "title": "AWS prescriptive guidance: transactional outbox pattern",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+      },
+      {
+        "title": "AWS prescriptive guidance: saga pattern",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html"
+      },
+      {
+        "title": "The Raft consensus algorithm",
+        "url": "https://raft.github.io/"
+      },
+      {
+        "title": "Martin Kleppmann: How to do distributed locking",
+        "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html"
+      },
+      {
+        "title": "Jepsen: consistency models",
+        "url": "https://jepsen.io/consistency"
+      },
+      {
+        "title": "Debezium documentation",
+        "url": "https://debezium.io/documentation/"
+      },
+      {
+        "title": "Amazon Builders' Library: making retries safe with idempotent APIs",
+        "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+      }
+    ]
+  },
+  {
+    "slug": "34-platform-engineering",
+    "title": "Platform engineering and internal developer platforms",
+    "prerequisites": "DevOps culture and team topologies (chapter 01), CI/CD (chapter 11), Kubernetes (chapters 08–09), infrastructure as code (chapter 16), and GitOps (chapter 15).",
+    "path": "topics/34-platform-engineering/README.md",
+    "sources": [
+      {
+        "title": "CNCF platforms white paper",
+        "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/"
+      },
+      {
+        "title": "CNCF platform engineering maturity model",
+        "url": "https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/"
+      },
+      {
+        "title": "DORA: platform engineering capability",
+        "url": "https://dora.dev/capabilities/platform-engineering/"
+      },
+      {
+        "title": "Team Topologies key concepts",
+        "url": "https://teamtopologies.com/key-concepts"
+      },
+      {
+        "title": "Martin Fowler: what I talk about when I talk about platforms",
+        "url": "https://martinfowler.com/articles/talk-about-platforms.html"
+      },
+      {
+        "title": "Spotify: how we use golden paths",
+        "url": "https://engineering.atspotify.com/2020/08/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem/"
+      },
+      {
+        "title": "Backstage: catalog descriptor format",
+        "url": "https://backstage.io/docs/features/software-catalog/descriptor-format/"
+      },
+      {
+        "title": "Backstage: software templates",
+        "url": "https://backstage.io/docs/features/software-templates/"
+      },
+      {
+        "title": "Crossplane documentation",
+        "url": "https://docs.crossplane.io/"
+      },
+      {
+        "title": "Copier: updating projects from templates",
+        "url": "https://copier.readthedocs.io/en/stable/updating/"
+      }
+    ]
+  },
+  {
+    "slug": "35-system-design-architecture",
+    "title": "System design, architecture decisions, and production readiness",
+    "prerequisites": "Cloud foundations (chapter 18), resilience (chapter 30), databases (chapter 32), and distributed systems basics (chapter 33).",
+    "path": "topics/35-system-design-architecture/README.md",
+    "sources": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "title": "Azure architecture center: cloud design patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+      },
+      {
+        "title": "Google SRE workbook: non-abstract large system design",
+        "url": "https://sre.google/workbook/non-abstract-design/"
+      },
+      {
+        "title": "Google SRE book: the evolving SRE engagement model (production readiness)",
+        "url": "https://sre.google/sre-book/evolving-sre-engagement-model/"
+      },
+      {
+        "title": "The C4 model",
+        "url": "https://c4model.com/"
+      },
+      {
+        "title": "Michael Nygard: documenting architecture decisions",
+        "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+      },
+      {
+        "title": "Architecture decision records",
+        "url": "https://adr.github.io/"
+      },
+      {
+        "title": "Martin Fowler: monolith first",
+        "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+      },
+      {
+        "title": "AWS: reducing the scope of impact with cell-based architecture",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/reducing-scope-of-impact-with-cell-based-architecture.html"
+      },
+      {
+        "title": "Latency numbers every programmer should know",
+        "url": "https://gist.github.com/jboner/2841832"
+      }
+    ]
+  },
+  {
+    "slug": "36-finops-sustainability",
+    "title": "FinOps, unit economics, and efficient engineering",
+    "prerequisites": "Cloud foundations (chapter 18) and capacity planning (chapter 31). Kubernetes basics (chapter 08) help for section 4.",
+    "path": "topics/36-finops-sustainability/README.md",
+    "sources": [
+      {
+        "title": "FinOps Framework",
+        "url": "https://www.finops.org/framework/"
+      },
+      {
+        "title": "FinOps Framework phases",
+        "url": "https://www.finops.org/framework/lifecycle/"
+      },
+      {
+        "title": "FOCUS specification",
+        "url": "https://focus.finops.org/focus-specification/"
+      },
+      {
+        "title": "FinOps unit economics capability",
+        "url": "https://www.finops.org/framework/capabilities/unit-economics/"
+      },
+      {
+        "title": "AWS Well-Architected Framework: cost optimization pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html"
+      },
+      {
+        "title": "Microsoft: FinOps Framework overview",
+        "url": "https://learn.microsoft.com/en-us/cloud-computing/finops/framework/finops-framework"
+      },
+      {
+        "title": "Google Cloud Well-Architected Framework: cost optimization pillar",
+        "url": "https://docs.cloud.google.com/architecture/framework/cost-optimization"
+      },
+      {
+        "title": "OpenCost",
+        "url": "https://opencost.io/docs/"
+      },
+      {
+        "title": "Software Carbon Intensity specification",
+        "url": "https://sci.greensoftware.foundation/"
+      },
+      {
+        "title": "Green Software Foundation: carbon-aware software",
+        "url": "https://learn.greensoftware.foundation/carbon-awareness/"
+      },
+      {
+        "title": "Kepler",
+        "url": "https://sustainable-computing.io/"
+      },
+      {
+        "title": "Infracost",
+        "url": "https://www.infracost.io/docs/"
+      }
+    ]
+  },
+  {
+    "slug": "37-serverless-event-driven",
+    "title": "Serverless and event-driven operations",
+    "prerequisites": "Distributed systems and messaging (chapter 33). Cloud basics (chapter 18).",
+    "path": "topics/37-serverless-event-driven/README.md",
+    "sources": [
+      {
+        "title": "AWS Lambda developer guide: best practices",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+      },
+      {
+        "title": "AWS Lambda quotas",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+      },
+      {
+        "title": "AWS Lambda: using Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+      },
+      {
+        "title": "AWS Lambda durable functions",
+        "url": "https://aws.amazon.com/lambda/lambda-durable-functions/"
+      },
+      {
+        "title": "Azure Functions hosting options",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale"
+      },
+      {
+        "title": "Azure Functions reliable event processing",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reliable-event-processing"
+      },
+      {
+        "title": "Cloud Run: concurrency",
+        "url": "https://docs.cloud.google.com/run/docs/about-concurrency"
+      },
+      {
+        "title": "CloudEvents specification",
+        "url": "https://cloudevents.io/"
+      },
+      {
+        "title": "Knative documentation",
+        "url": "https://knative.dev/docs/"
+      },
+      {
+        "title": "KEDA documentation",
+        "url": "https://keda.sh/docs/"
+      },
+      {
+        "title": "Temporal documentation",
+        "url": "https://docs.temporal.io/"
+      },
+      {
+        "title": "Powertools for AWS Lambda (Python): idempotency",
+        "url": "https://docs.powertools.aws.dev/lambda/python/latest/utilities/idempotency/"
+      }
+    ]
+  },
+  {
+    "slug": "38-gateway-service-mesh",
+    "title": "Gateway API, service mesh, and traffic policy",
+    "prerequisites": "Kubernetes core (chapter 08) and networking basics (chapter 03). Kubernetes networking (chapter 51) helps.",
+    "path": "topics/38-gateway-service-mesh/README.md",
+    "sources": [
+      {
+        "title": "Gateway API documentation",
+        "url": "https://gateway-api.sigs.k8s.io/"
+      },
+      {
+        "title": "Gateway API: BackendTLSPolicy",
+        "url": "https://gateway-api.sigs.k8s.io/api-types/backendtlspolicy/"
+      },
+      {
+        "title": "Kubernetes blog: Ingress NGINX retirement",
+        "url": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/"
+      },
+      {
+        "title": "Kubernetes blog: Gateway API 1.4",
+        "url": "https://kubernetes.io/blog/2025/11/06/gateway-api-v1-4/"
+      },
+      {
+        "title": "ingress2gateway",
+        "url": "https://github.com/kubernetes-sigs/ingress2gateway"
+      },
+      {
+        "title": "Envoy Gateway documentation",
+        "url": "https://gateway.envoyproxy.io/docs/"
+      },
+      {
+        "title": "Istio documentation",
+        "url": "https://istio.io/latest/docs/"
+      },
+      {
+        "title": "Istio ambient mode overview",
+        "url": "https://istio.io/latest/docs/ambient/overview/"
+      },
+      {
+        "title": "Linkerd documentation",
+        "url": "https://linkerd.io/docs/"
+      },
+      {
+        "title": "Envoy access log response flags",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage"
+      },
+      {
+        "title": "SPIFFE concepts",
+        "url": "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/"
+      }
+    ]
+  },
+  {
+    "slug": "39-testing-quality",
+    "title": "Testing strategy, contracts, and infrastructure validation",
+    "prerequisites": "Git and CI/CD basics (chapters 04 and 13). Some Python or another programming language (chapter 05).",
+    "path": "topics/39-testing-quality/README.md",
+    "sources": [
+      {
+        "title": "Python unittest",
+        "url": "https://docs.python.org/3/library/unittest.html"
+      },
+      {
+        "title": "Hypothesis documentation",
+        "url": "https://hypothesis.readthedocs.io/"
+      },
+      {
+        "title": "Pact contract testing",
+        "url": "https://docs.pact.io/"
+      },
+      {
+        "title": "Testcontainers",
+        "url": "https://testcontainers.com/"
+      },
+      {
+        "title": "Terraform tests",
+        "url": "https://developer.hashicorp.com/terraform/language/tests"
+      },
+      {
+        "title": "OpenTofu: testing",
+        "url": "https://opentofu.org/docs/cli/commands/test/"
+      },
+      {
+        "title": "kubeconform",
+        "url": "https://github.com/yannh/kubeconform"
+      },
+      {
+        "title": "Molecule documentation",
+        "url": "https://docs.ansible.com/projects/molecule/"
+      },
+      {
+        "title": "Grafana k6 documentation",
+        "url": "https://grafana.com/docs/k6/latest/"
+      },
+      {
+        "title": "Google SRE book: testing for reliability",
+        "url": "https://sre.google/sre-book/testing-reliability/"
+      },
+      {
+        "title": "Martin Fowler: the practical test pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+      }
+    ]
+  },
+  {
+    "slug": "40-mlops-llmops-gpu",
+    "title": "MLOps, LLMOps, model serving, and GPU operations",
+    "prerequisites": "Kubernetes (chapter 08), CI/CD (chapter 13), and observability basics (chapters 25–26). No machine learning background is assumed.",
+    "path": "topics/40-mlops-llmops-gpu/README.md",
+    "sources": [
+      {
+        "title": "Google Cloud: MLOps continuous delivery and automation pipelines",
+        "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+      },
+      {
+        "title": "MLflow documentation",
+        "url": "https://mlflow.org/docs/latest/"
+      },
+      {
+        "title": "KServe documentation",
+        "url": "https://kserve.github.io/website/"
+      },
+      {
+        "title": "vLLM documentation: production metrics",
+        "url": "https://docs.vllm.ai/en/latest/usage/metrics/"
+      },
+      {
+        "title": "NVIDIA GPU Operator",
+        "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/"
+      },
+      {
+        "title": "Kubernetes: Dynamic Resource Allocation",
+        "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/"
+      },
+      {
+        "title": "Kueue documentation",
+        "url": "https://kueue.sigs.k8s.io/docs/"
+      },
+      {
+        "title": "OWASP Top 10 for LLM applications",
+        "url": "https://genai.owasp.org/llm-top-10/"
+      },
+      {
+        "title": "Hugging Face: safetensors",
+        "url": "https://huggingface.co/docs/safetensors/"
+      },
+      {
+        "title": "Feast feature store",
+        "url": "https://docs.feast.dev/"
+      }
+    ]
+  },
+  {
+    "slug": "41-ai-assisted-operations",
+    "title": "AI-assisted operations, AIOps, and automation boundaries",
+    "prerequisites": "Observability (chapters 25–27), incident response (chapter 29), and IAM (chapter 22). Chapter 40 explains how LLM applications work.",
+    "path": "topics/41-ai-assisted-operations/README.md",
+    "sources": [
+      {
+        "title": "OWASP GenAI Security Project",
+        "url": "https://genai.owasp.org/"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      },
+      {
+        "title": "NIST SP 800-218A: secure software development practices for generative AI",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/a/final"
+      },
+      {
+        "title": "DORA: 2025 State of AI-assisted Software Development",
+        "url": "https://dora.dev/dora-report-2025/"
+      },
+      {
+        "title": "DORA AI research",
+        "url": "https://dora.dev/ai/"
+      },
+      {
+        "title": "Model Context Protocol specification",
+        "url": "https://modelcontextprotocol.io/"
+      },
+      {
+        "title": "Google SRE book: eliminating toil",
+        "url": "https://sre.google/sre-book/eliminating-toil/"
+      },
+      {
+        "title": "Google SRE workbook: monitoring and alerting on SLOs",
+        "url": "https://sre.google/workbook/alerting-on-slos/"
+      }
+    ]
+  },
+  {
+    "slug": "42-migration-modernization",
+    "title": "Migration, modernization, and decommissioning",
+    "prerequisites": "Cloud foundations (chapter 18), databases (chapter 32), and release engineering (chapter 14).",
+    "path": "topics/42-migration-modernization/README.md",
+    "sources": [
+      {
+        "title": "AWS Prescriptive Guidance: migration strategies",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      },
+      {
+        "title": "Microsoft Cloud Adoption Framework: migrate",
+        "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/"
+      },
+      {
+        "title": "Google Cloud: migrate to Google Cloud, get started",
+        "url": "https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started"
+      },
+      {
+        "title": "Azure Architecture Center: strangler fig pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
+      },
+      {
+        "title": "Martin Fowler: branch by abstraction",
+        "url": "https://martinfowler.com/bliki/BranchByAbstraction.html"
+      },
+      {
+        "title": "PostgreSQL: logical replication",
+        "url": "https://www.postgresql.org/docs/current/logical-replication.html"
+      },
+      {
+        "title": "PostgreSQL: logical replication restrictions",
+        "url": "https://www.postgresql.org/docs/current/logical-replication-restrictions.html"
+      },
+      {
+        "title": "Debezium documentation",
+        "url": "https://debezium.io/documentation/"
+      },
+      {
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  {
+    "slug": "43-principal-engineering",
+    "title": "Principal-level leadership and technical strategy",
+    "prerequisites": "Several years of hands-on engineering. Chapters 01 (culture), 28 (SLOs), 34 (platform engineering), and 35 (system design) give useful context.",
+    "path": "topics/43-principal-engineering/README.md",
+    "sources": [
+      {
+        "title": "Google SRE workbook: organizational change management",
+        "url": "https://sre.google/workbook/organizational-change/"
+      },
+      {
+        "title": "Google SRE book: communication and collaboration",
+        "url": "https://sre.google/sre-book/communication-and-collaboration/"
+      },
+      {
+        "title": "DORA capabilities",
+        "url": "https://dora.dev/capabilities/"
+      },
+      {
+        "title": "StaffEng: staff archetypes",
+        "url": "https://staffeng.com/guides/staff-archetypes/"
+      },
+      {
+        "title": "Will Larson: writing an engineering strategy",
+        "url": "https://lethain.com/eng-strategies/"
+      },
+      {
+        "title": "Design docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      },
+      {
+        "title": "The SPACE of developer productivity (ACM Queue)",
+        "url": "https://queue.acm.org/detail.cfm?id=3454124"
+      }
+    ]
+  },
+  {
+    "slug": "44-troubleshooting-method",
+    "title": "Troubleshooting methodology and diagnostic reasoning",
+    "prerequisites": "Linux basics (chapter 02), networking (chapter 03), and observability basics (chapters 25–27). Kubernetes (chapter 08) for the Kubernetes playbooks.",
+    "path": "topics/44-troubleshooting-method/README.md",
+    "sources": [
+      {
+        "title": "Google SRE book: effective troubleshooting",
+        "url": "https://sre.google/sre-book/effective-troubleshooting/"
+      },
+      {
+        "title": "Brendan Gregg: the USE method",
+        "url": "https://www.brendangregg.com/usemethod.html"
+      },
+      {
+        "title": "Kubernetes: troubleshooting applications",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/"
+      },
+      {
+        "title": "Kubernetes: debug running pods",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+      },
+      {
+        "title": "Git: git-bisect documentation",
+        "url": "https://git-scm.com/docs/git-bisect"
+      },
+      {
+        "title": "Linux kernel: pressure stall information",
+        "url": "https://docs.kernel.org/accounting/psi.html"
+      },
+      {
+        "title": "Google SRE workbook: incident response",
+        "url": "https://sre.google/workbook/incident-response/"
+      }
+    ]
+  },
+  {
+    "slug": "45-developer-experience",
+    "title": "Developer experience and reproducible environments",
+    "prerequisites": "Git and CI/CD (chapters 04 and 13) and containers (chapter 07). Platform engineering (chapter 34) gives the bigger picture.",
+    "path": "topics/45-developer-experience/README.md",
+    "sources": [
+      {
+        "title": "DevEx: what actually drives productivity (ACM Queue)",
+        "url": "https://queue.acm.org/detail.cfm?id=3595878"
+      },
+      {
+        "title": "Development Containers specification",
+        "url": "https://containers.dev/"
+      },
+      {
+        "title": "Docker Compose documentation",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "title": "mise documentation",
+        "url": "https://mise.jdx.dev/"
+      },
+      {
+        "title": "pre-commit",
+        "url": "https://pre-commit.com/"
+      },
+      {
+        "title": "Tilt documentation",
+        "url": "https://docs.tilt.dev/"
+      },
+      {
+        "title": "Diátaxis documentation framework",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "title": "Backstage software templates",
+        "url": "https://backstage.io/docs/features/software-templates/"
+      },
+      {
+        "title": "DORA: documentation quality",
+        "url": "https://dora.dev/capabilities/documentation-quality/"
+      }
+    ]
+  },
+  {
+    "slug": "46-multiregion-edge",
+    "title": "Multi-region architecture, CDNs, and edge delivery",
+    "prerequisites": "Cloud foundations (chapter 18), resilience and disaster recovery (chapter 30), and databases (chapter 32). DNS and HTTP basics (chapters 03 and 48).",
+    "path": "topics/46-multiregion-edge/README.md",
+    "sources": [
+      {
+        "title": "AWS whitepaper: multi-Region fundamentals",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-multi-region-fundamentals/aws-multi-region-fundamentals.html"
+      },
+      {
+        "title": "AWS: summary of the October 2025 DynamoDB service disruption in us-east-1",
+        "url": "https://aws.amazon.com/message/101925/"
+      },
+      {
+        "title": "AWS Builder Center: static stability using Availability Zones",
+        "url": "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones"
+      },
+      {
+        "title": "Google Cloud: infrastructure reliability guide",
+        "url": "https://docs.cloud.google.com/architecture/infra-reliability-guide"
+      },
+      {
+        "title": "Azure Architecture Center: deployment stamps pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp"
+      },
+      {
+        "title": "RFC 9111: HTTP caching",
+        "url": "https://www.rfc-editor.org/rfc/rfc9111"
+      },
+      {
+        "title": "RFC 5861: stale-while-revalidate and stale-if-error",
+        "url": "https://www.rfc-editor.org/rfc/rfc5861"
+      },
+      {
+        "title": "MDN: Cache-Control",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+      }
+    ]
+  },
+  {
+    "slug": "47-storage-backup",
+    "title": "Storage systems, backup design, and data lifecycle",
+    "prerequisites": "Linux basics (chapter 02) and cloud foundations (chapter 18). Databases (chapter 32) and resilience (chapter 30) for recovery objectives.",
+    "path": "topics/47-storage-backup/README.md",
+    "sources": [
+      {
+        "title": "Kubernetes: persistent volumes",
+        "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "title": "Kubernetes: storage classes",
+        "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+      },
+      {
+        "title": "Kubernetes: volume snapshots",
+        "url": "https://kubernetes.io/docs/concepts/storage/volume-snapshots/"
+      },
+      {
+        "title": "PostgreSQL: backup and restore",
+        "url": "https://www.postgresql.org/docs/current/backup.html"
+      },
+      {
+        "title": "PostgreSQL: continuous archiving and point-in-time recovery",
+        "url": "https://www.postgresql.org/docs/current/continuous-archiving.html"
+      },
+      {
+        "title": "Amazon S3: lifecycle management",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      },
+      {
+        "title": "Amazon S3: object lock",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      },
+      {
+        "title": "Velero documentation",
+        "url": "https://velero.io/docs/"
+      },
+      {
+        "title": "etcd: disaster recovery",
+        "url": "https://etcd.io/docs/latest/op-guide/recovery/"
+      },
+      {
+        "title": "fio documentation",
+        "url": "https://fio.readthedocs.io/en/latest/"
+      }
+    ]
+  },
+  {
+    "slug": "48-http-api-reliability",
+    "title": "HTTP, APIs, proxies, and application reliability contracts",
+    "prerequisites": "Networking, DNS, and TLS basics (chapter 03). Resilience patterns (chapter 30) for retries and timeouts.",
+    "path": "topics/48-http-api-reliability/README.md",
+    "sources": [
+      {
+        "title": "RFC 9110: HTTP semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      },
+      {
+        "title": "RFC 9111: HTTP caching",
+        "url": "https://www.rfc-editor.org/rfc/rfc9111"
+      },
+      {
+        "title": "RFC 9114: HTTP/3",
+        "url": "https://www.rfc-editor.org/rfc/rfc9114"
+      },
+      {
+        "title": "RFC 9457: Problem Details for HTTP APIs",
+        "url": "https://www.rfc-editor.org/rfc/rfc9457"
+      },
+      {
+        "title": "RFC 9745: the Deprecation HTTP response header field",
+        "url": "https://www.rfc-editor.org/rfc/rfc9745"
+      },
+      {
+        "title": "RFC 8594: the Sunset HTTP header field",
+        "url": "https://www.rfc-editor.org/rfc/rfc8594"
+      },
+      {
+        "title": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/"
+      },
+      {
+        "title": "gRPC core concepts",
+        "url": "https://grpc.io/docs/what-is-grpc/core-concepts/"
+      },
+      {
+        "title": "gRPC health checking",
+        "url": "https://grpc.io/docs/guides/health-checking/"
+      },
+      {
+        "title": "OpenAPI specification",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      }
+    ]
+  },
+  {
+    "slug": "49-dataops-pipelines",
+    "title": "DataOps, ETL/ELT, orchestration, and data contracts",
+    "prerequisites": "Databases (chapter 32) and distributed messaging (chapter 33). Python and SQL basics (chapter 05).",
+    "path": "topics/49-dataops-pipelines/README.md",
+    "sources": [
+      {
+        "title": "Apache Airflow: best practices",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+      },
+      {
+        "title": "dbt: data tests",
+        "url": "https://docs.getdbt.com/docs/build/data-tests"
+      },
+      {
+        "title": "dbt: model contracts",
+        "url": "https://docs.getdbt.com/docs/mesh/govern/model-contracts"
+      },
+      {
+        "title": "Apache Flink: timely stream processing",
+        "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/"
+      },
+      {
+        "title": "Apache Iceberg documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
+      },
+      {
+        "title": "OpenLineage documentation",
+        "url": "https://openlineage.io/docs/"
+      },
+      {
+        "title": "Google SRE workbook: data processing pipelines",
+        "url": "https://sre.google/workbook/data-processing/"
+      }
+    ]
+  },
+  {
+    "slug": "50-onprem-virtualization-windows",
+    "title": "On-premises, virtualization, Windows, and hybrid operations",
+    "prerequisites": "Linux basics (chapter 02), networking (chapter 03), and configuration management (chapter 17).",
+    "path": "topics/50-onprem-virtualization-windows/README.md",
+    "sources": [
+      {
+        "title": "Microsoft: Hyper-V overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview"
+      },
+      {
+        "title": "PowerShell documentation",
+        "url": "https://learn.microsoft.com/en-us/powershell/"
+      },
+      {
+        "title": "Microsoft: Just Enough Administration",
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/overview"
+      },
+      {
+        "title": "Linux kernel: KVM documentation",
+        "url": "https://docs.kernel.org/virt/kvm/index.html"
+      },
+      {
+        "title": "Proxmox VE documentation",
+        "url": "https://pve.proxmox.com/pve-docs/"
+      },
+      {
+        "title": "KubeVirt user guide",
+        "url": "https://kubevirt.io/user-guide/"
+      },
+      {
+        "title": "DMTF Redfish",
+        "url": "https://www.dmtf.org/standards/redfish"
+      },
+      {
+        "title": "Ansible: Windows guide",
+        "url": "https://docs.ansible.com/projects/ansible/latest/os_guide/windows_usage.html"
+      },
+      {
+        "title": "Microsoft: Active Directory forest recovery guide",
+        "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-guide"
+      }
+    ]
+  },
+  {
+    "slug": "51-kubernetes-networking",
+    "title": "Kubernetes networking, CNI, Services, DNS, and NetworkPolicy",
+    "prerequisites": "Kubernetes fundamentals (chapter 08, especially sections 9 and 10) and networking basics (chapter 03).",
+    "path": "topics/51-kubernetes-networking/README.md",
+    "sources": [
+      {
+        "title": "Kubernetes: cluster networking",
+        "url": "https://kubernetes.io/docs/concepts/cluster-administration/networking/"
+      },
+      {
+        "title": "Kubernetes: Services",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "title": "Kubernetes: DNS for Services and Pods",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+      },
+      {
+        "title": "Kubernetes: Network Policies",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "title": "Kubernetes: virtual IPs and service proxies",
+        "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/"
+      },
+      {
+        "title": "Kubernetes: NodeLocal DNSCache",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/"
+      },
+      {
+        "title": "Kubernetes blog: nftables mode for kube-proxy",
+        "url": "https://kubernetes.io/blog/2025/02/28/nftables-kube-proxy/"
+      },
+      {
+        "title": "Cilium documentation",
+        "url": "https://docs.cilium.io/en/stable/"
+      },
+      {
+        "title": "Calico documentation",
+        "url": "https://docs.tigera.io/calico/latest/about/"
+      },
+      {
+        "title": "Network Policy API (SIG Network)",
+        "url": "https://network-policy-api.sigs.k8s.io/"
+      }
+    ]
+  },
+  {
+    "slug": "52-kubernetes-security-multitenancy",
+    "title": "Kubernetes security, RBAC, and multi-tenancy",
+    "prerequisites": "Kubernetes fundamentals (chapter 08) and production operations (chapter 09). IAM and secrets (chapter 22) and policy as code (chapter 24) help.",
+    "path": "topics/52-kubernetes-security-multitenancy/README.md",
+    "sources": [
+      {
+        "title": "Kubernetes: security overview",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      },
+      {
+        "title": "Kubernetes: RBAC good practices",
+        "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      },
+      {
+        "title": "Kubernetes: Pod Security Standards",
+        "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+      },
+      {
+        "title": "Kubernetes: Pod Security Admission",
+        "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "title": "Kubernetes: ValidatingAdmissionPolicy",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+      },
+      {
+        "title": "Kubernetes: encrypting confidential data at rest",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+      },
+      {
+        "title": "Kubernetes: auditing",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "title": "Kubernetes: multi-tenancy",
+        "url": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+      },
+      {
+        "title": "CIS Kubernetes Benchmark (kube-bench)",
+        "url": "https://github.com/aquasecurity/kube-bench"
+      },
+      {
+        "title": "Falco documentation",
+        "url": "https://falco.org/docs/"
+      }
+    ]
+  },
+  {
+    "slug": "53-autoscaling",
+    "title": "Autoscaling: HPA, VPA, KEDA, Cluster Autoscaler, and Karpenter",
+    "prerequisites": "Kubernetes fundamentals and production (chapters 08 and 09), especially requests and limits. Capacity planning (chapter 31) helps.",
+    "path": "topics/53-autoscaling/README.md",
+    "sources": [
+      {
+        "title": "Kubernetes: Horizontal Pod Autoscaling",
+        "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+      },
+      {
+        "title": "Kubernetes: autoscaling workloads",
+        "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/"
+      },
+      {
+        "title": "Kubernetes blog: in-place pod resize graduates to stable",
+        "url": "https://kubernetes.io/blog/2025/12/19/kubernetes-v1-35-in-place-pod-resize-ga/"
+      },
+      {
+        "title": "Vertical Pod Autoscaler",
+        "url": "https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler"
+      },
+      {
+        "title": "Cluster Autoscaler FAQ",
+        "url": "https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md"
+      },
+      {
+        "title": "Karpenter documentation",
+        "url": "https://karpenter.sh/docs/"
+      },
+      {
+        "title": "KEDA documentation",
+        "url": "https://keda.sh/docs/"
+      },
+      {
+        "title": "Kubernetes: node autoscaling",
+        "url": "https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/"
+      }
+    ]
+  },
+  {
+    "slug": "54-kubernetes-operators-crds",
+    "title": "Kubernetes extensibility: CRDs, controllers, operators, and webhooks",
+    "prerequisites": "Kubernetes fundamentals (chapter 08, especially section 18 on how the API works) and production operations (chapter 09). Some Go or Python helps for section 4.",
+    "path": "topics/54-kubernetes-operators-crds/README.md",
+    "sources": [
+      {
+        "title": "Kubernetes: custom resources",
+        "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+      },
+      {
+        "title": "Kubernetes: extend the API with CustomResourceDefinitions",
+        "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"
+      },
+      {
+        "title": "Kubernetes: operator pattern",
+        "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/"
+      },
+      {
+        "title": "Kubernetes: dynamic admission control",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/"
+      },
+      {
+        "title": "Kubernetes: finalizers",
+        "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/"
+      },
+      {
+        "title": "The Kubebuilder book",
+        "url": "https://book.kubebuilder.io/"
+      },
+      {
+        "title": "Operator SDK: capability levels",
+        "url": "https://sdk.operatorframework.io/docs/overview/operator-capabilities/"
+      },
+      {
+        "title": "kopf documentation",
+        "url": "https://kopf.readthedocs.io/"
+      },
+      {
+        "title": "Crossplane documentation",
+        "url": "https://docs.crossplane.io/"
+      },
+      {
+        "title": "kro documentation",
+        "url": "https://kro.run/docs/overview"
+      }
+    ]
+  },
+  {
+    "slug": "55-load-balancers-proxies",
+    "title": "Load balancers, reverse proxies, and web servers",
+    "prerequisites": "Networking and TLS basics (chapter 03) and HTTP (chapter 48).",
+    "path": "topics/55-load-balancers-proxies/README.md",
+    "sources": [
+      {
+        "title": "NGINX: reverse proxy",
+        "url": "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/"
+      },
+      {
+        "title": "NGINX: HTTP load balancing",
+        "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/"
+      },
+      {
+        "title": "HAProxy documentation",
+        "url": "https://docs.haproxy.org/"
+      },
+      {
+        "title": "Envoy: load balancing overview",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/overview"
+      },
+      {
+        "title": "AWS Elastic Load Balancing documentation",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/"
+      },
+      {
+        "title": "Google Cloud load balancing overview",
+        "url": "https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview"
+      },
+      {
+        "title": "Azure load balancing options",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview"
+      },
+      {
+        "title": "The PROXY protocol specification",
+        "url": "https://www.haproxy.org/download/2.8/doc/proxy-protocol.txt"
+      },
+      {
+        "title": "keepalived documentation",
+        "url": "https://keepalived.readthedocs.io/"
+      }
+    ]
+  },
+  {
+    "slug": "56-network-security-zero-trust",
+    "title": "Network security, zero trust, WAF, and DDoS defense",
+    "prerequisites": "Networking basics (chapter 03), cloud foundations (chapter 18), and IAM (chapter 22).",
+    "path": "topics/56-network-security-zero-trust/README.md",
+    "sources": [
+      {
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+      },
+      {
+        "title": "CISA Zero Trust Maturity Model",
+        "url": "https://www.cisa.gov/zero-trust-maturity-model"
+      },
+      {
+        "title": "Google: BeyondCorp",
+        "url": "https://cloud.google.com/beyondcorp"
+      },
+      {
+        "title": "OWASP Core Rule Set",
+        "url": "https://coreruleset.org/docs/"
+      },
+      {
+        "title": "AWS security groups",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "title": "Azure network security groups",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+      },
+      {
+        "title": "Google Cloud firewall policies",
+        "url": "https://docs.cloud.google.com/firewall/docs/firewall-policies-overview"
+      },
+      {
+        "title": "AWS Shield",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+      },
+      {
+        "title": "Google Cloud Armor",
+        "url": "https://docs.cloud.google.com/armor/docs/cloud-armor-overview"
+      },
+      {
+        "title": "RFC 8659: DNS Certification Authority Authorization (CAA)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8659"
+      }
+    ]
+  },
+  {
+    "slug": "57-security-operations-incident-response",
+    "title": "Security operations, detection engineering, and security incident response",
+    "prerequisites": "Incident response (chapter 29), IAM and secrets (chapter 22), and logging (chapter 27). Supply chain security (chapter 23) for section 4.",
+    "path": "topics/57-security-operations-incident-response/README.md",
+    "sources": [
+      {
+        "title": "NIST SP 800-61 Rev. 3: incident response recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      },
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "title": "Sigma detection format",
+        "url": "https://sigmahq.io/docs/"
+      },
+      {
+        "title": "FIRST: Exploit Prediction Scoring System (EPSS)",
+        "url": "https://www.first.org/epss/"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "Atomic Red Team",
+        "url": "https://github.com/redcanaryco/atomic-red-team"
+      },
+      {
+        "title": "AWS security incident response guide",
+        "url": "https://docs.aws.amazon.com/security-ir/latest/userguide/security-incident-response-guide.html"
+      }
+    ]
+  },
+  {
+    "slug": "58-compliance-audit-evidence",
+    "title": "Compliance engineering and audit evidence",
+    "prerequisites": "CI/CD (chapter 13), IAM (chapter 22), and policy as code (chapter 24).",
+    "path": "topics/58-compliance-audit-evidence/README.md",
+    "sources": [
+      {
+        "title": "AICPA: SOC suite of services, including SOC 2",
+        "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2"
+      },
+      {
+        "title": "ISO/IEC 27001:2022",
+        "url": "https://www.iso.org/standard/27001"
+      },
+      {
+        "title": "PCI Security Standards Council: document library",
+        "url": "https://www.pcisecuritystandards.org/document_library/"
+      },
+      {
+        "title": "EU GDPR text",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "title": "EU NIS2 Directive",
+        "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+      },
+      {
+        "title": "EU Digital Operational Resilience Act (DORA)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+      },
+      {
+        "title": "EU Cyber Resilience Act",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"
+      },
+      {
+        "title": "DORA research: streamlining change approval",
+        "url": "https://dora.dev/capabilities/streamlining-change-approval/"
+      },
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  {
+    "slug": "59-linux-performance-tuning",
+    "title": "Linux performance analysis and kernel tuning",
+    "prerequisites": "Linux basics (chapter 02) and the troubleshooting method (chapter 44). Capacity planning (chapter 31) helps.",
+    "path": "topics/59-linux-performance-tuning/README.md",
+    "sources": [
+      {
+        "title": "Brendan Gregg: Linux performance",
+        "url": "https://www.brendangregg.com/linuxperf.html"
+      },
+      {
+        "title": "Brendan Gregg: the USE method",
+        "url": "https://www.brendangregg.com/usemethod.html"
+      },
+      {
+        "title": "Linux kernel: pressure stall information",
+        "url": "https://docs.kernel.org/accounting/psi.html"
+      },
+      {
+        "title": "Linux kernel: control group v2",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      },
+      {
+        "title": "Linux kernel: sysctl documentation",
+        "url": "https://docs.kernel.org/admin-guide/sysctl/index.html"
+      },
+      {
+        "title": "perf wiki",
+        "url": "https://perfwiki.github.io/main/"
+      },
+      {
+        "title": "BCC tools",
+        "url": "https://github.com/iovisor/bcc"
+      },
+      {
+        "title": "bpftrace",
+        "url": "https://bpftrace.org/"
+      },
+      {
+        "title": "Kubernetes: using sysctls in a cluster",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/"
+      },
+      {
+        "title": "Kubernetes: CPU management policies",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/"
+      }
+    ]
+  },
+  {
+    "slug": "60-pki-certificates-secrets-platforms",
+    "title": "PKI, certificate lifecycle, and secrets platforms",
+    "prerequisites": "TLS basics (chapter 03) and IAM and secrets fundamentals (chapter 22). Kubernetes (chapter 08) for sections 5 and 9.",
+    "path": "topics/60-pki-certificates-secrets-platforms/README.md",
+    "sources": [
+      {
+        "title": "CA/Browser Forum ballot SC-081v3",
+        "url": "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"
+      },
+      {
+        "title": "Let's Encrypt: certificate lifetime rationale and plans",
+        "url": "https://letsencrypt.org/docs/cert-lifetimes/"
+      },
+      {
+        "title": "RFC 8555: ACME",
+        "url": "https://www.rfc-editor.org/rfc/rfc8555"
+      },
+      {
+        "title": "cert-manager documentation",
+        "url": "https://cert-manager.io/docs/"
+      },
+      {
+        "title": "cert-manager 1.18 release notes",
+        "url": "https://cert-manager.io/docs/releases/release-notes/release-notes-1.18/"
+      },
+      {
+        "title": "SPIFFE and SPIRE",
+        "url": "https://spiffe.io/docs/latest/"
+      },
+      {
+        "title": "OpenBao documentation",
+        "url": "https://openbao.org/docs/"
+      },
+      {
+        "title": "HashiCorp Vault documentation",
+        "url": "https://developer.hashicorp.com/vault/docs"
+      },
+      {
+        "title": "External Secrets Operator",
+        "url": "https://external-secrets.io/latest/"
+      },
+      {
+        "title": "NIST post-quantum cryptography standards",
+        "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+      },
+      {
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ]
+  }
+]

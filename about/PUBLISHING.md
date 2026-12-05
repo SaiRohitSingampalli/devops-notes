@@ -1,8 +1,8 @@
 # Publish on GitHub
 
-[Home](README.md)
+[Home](../README.md)
 
-The archive contains a normal repository directory and no Git history. Extract it, enter `devops-field-guide`, review the content, add your preferred author attribution and license, and create an empty GitHub repository with your chosen visibility.
+The archive contains a normal repository folder with no Git history. Extract it, open the `devops-field-guide` folder, review the content, add your author attribution and license, and create an empty GitHub repository with the visibility you want.
 
 ## Validate locally
 
@@ -22,7 +22,7 @@ git init -b main
 git add .
 git status --short
 git diff --cached --stat
-git commit -m "Add DevOps field guide, projects, and interview preparation"
+git commit -m "Add DevOps, SRE, and platform engineering field guide"
 git remote add origin https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git
 git push -u origin main
 ```
@@ -40,4 +40,4 @@ If the remote already contains commits, follow your existing repository workflow
 - Review the first hosted run. It was not executed on GitHub during preparation.
 - Add branch protection and review ownership appropriate to your collaboration model.
 
-The main README provides relative navigation. Markdown and Mermaid content can be viewed directly on GitHub without a separate documentation site.
+All navigation uses relative links, so the README, chapters, and Mermaid diagrams display directly on GitHub without a separate documentation site.

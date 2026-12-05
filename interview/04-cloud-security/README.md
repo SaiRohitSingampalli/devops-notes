@@ -1,85 +1,132 @@
-# Interview preparation — Cloud, infrastructure, and security
+# Interview preparation: cloud, infrastructure as code, and security
 
-[Interview index](../README.md) · [Topic index](../../README.md)
+[Interview index](../README.md) · [Home](../../README.md)
 
-These are answer anchors, not scripts to memorize. Add an example, a failure mode, and a tradeoff. Consult the linked topic chapters and their official references for depth.
+Questions 061–080: cloud boundaries, networking, identity, secrets, infrastructure as code, supply chain, policy, and cost. Asked in interviews for **all three roles**. Answer in your own words, add an example, and use the **Read more** links to go deeper.
 
-### 061. What remains your responsibility in a managed service?
+### 061. What remains your responsibility when you use a managed service?
 
-Workload correctness, configuration, identity, data classification, relevant recovery, and service integration. The exact shared-responsibility boundary depends on the product and deployment mode.
+The provider runs the infrastructure and the service software, but you still own its configuration (network exposure, encryption settings), identity and access, your data (classification, backups, retention), how your application uses it (quotas, retries), and monitoring. The exact split differs for each service, so read the provider's shared-responsibility documentation.
 
-### 062. Why separate cloud accounts/subscriptions/projects?
+**Read more:** [18 · Cloud foundations](../../topics/18-cloud-architecture/README.md)
 
-To establish administrative, billing, quota, and failure boundaries. The exact strength varies by provider; organization-level identities and shared services can still couple environments.
+### 062. Why separate cloud accounts, subscriptions, or projects?
+
+They are the strongest isolation boundary in each cloud for permissions, quotas, billing, and blast radius. Separating production from non-production, and teams or workloads from each other, limits the damage of a mistake or a compromise and makes cost and access clear. A landing zone creates them automatically with guardrails.
+
+**Read more:** [18 · Cloud foundations](../../topics/18-cloud-architecture/README.md) · [19 · AWS](../../topics/19-aws/README.md) · [20 · Azure](../../topics/20-azure/README.md) · [21 · Google Cloud](../../topics/21-google-cloud/README.md)
 
 ### 063. Does a private subnet guarantee isolation?
 
-No. Effective routes, NAT, endpoints, firewall policies, identity, and attached services determine connectivity. Inspect the actual forward and return path.
+No. "Private" usually means there is no direct route from the internet, but resources may still reach out through NAT, be exposed through load balancers or private endpoints, be reachable from peered networks or VPNs, or receive public IPs depending on configuration. Check effective routes, security groups and firewall rules, endpoints, and identity permissions, and test the actual path.
 
-### 064. Why does a private endpoint often fail because of DNS?
+**Read more:** [18 · Cloud foundations](../../topics/18-cloud-architecture/README.md) · [56 · Network security](../../topics/56-network-security-zero-trust/README.md)
 
-Clients may resolve the public address, lack a linked private zone, or use a different resolver path. Test resolution from the actual caller and then verify routes and authorization.
+### 064. Why do private endpoints so often fail because of DNS?
 
-### 065. What does least privilege mean operationally?
+A private endpoint gives a service a private IP in your network, but clients must also resolve the service's name to that private IP. If the private DNS zone is not linked to the client's network, or the client uses another resolver (for example, on-premises DNS without conditional forwarding), the name resolves to the public IP, and the connection fails or bypasses the endpoint. Test name resolution from the real client.
 
-Grant the actions and resources needed for a defined role, for an appropriate duration and context. Review observed use, maintain emergency access, and remove obsolete grants.
+**Read more:** [18 · Cloud foundations](../../topics/18-cloud-architecture/README.md) · [03 · Networking, DNS, and TLS](../../topics/03-networking-dns-tls/README.md)
 
-### 066. How can federation be misconfigured?
+### 065. What does least privilege mean in practice?
 
-Broad issuer trust, weak audience/subject constraints, unsafe attribute mapping, or excessive target permissions can authorize unintended workloads. Short token life does not repair broad trust.
+Each identity gets only the actions it needs, on the specific resources it needs, for as long as it needs them. In practice: start from what is actually used (access logs, IAM analyzers), scope permissions to resources, prefer short-lived credentials and just-in-time elevation, remove unused permissions regularly, and keep a documented break-glass path for emergencies.
 
-### 067. Why is base64 not secret encryption?
+**Read more:** [22 · IAM and secrets](../../topics/22-iam-secrets/README.md)
 
-It is reversible encoding without a secret key. Protect the storage/API, transport, node exposure, and workload permissions around the encoded value.
+### 066. How can identity federation be misconfigured?
+
+The trust policy can be too broad: trusting any repository on a CI provider instead of only yours, not checking the subject (branch or environment), skipping the audience check, or using wildcards. Then other people's workflows can assume your roles. Restrict the issuer, audience, and subject exactly, and give the federated role minimal permissions.
+
+**Read more:** [22 · IAM and secrets](../../topics/22-iam-secrets/README.md) · [12 · GitHub Actions](../../topics/12-github-actions/README.md)
+
+### 067. Why is base64 not encryption?
+
+Base64 is an encoding: anyone can decode it without a key. Kubernetes Secret values are base64-encoded, and by default they are stored unencrypted in etcd unless encryption at rest is configured. Protect secrets with RBAC, encryption at rest (ideally with a KMS provider), and an external secrets manager, and do not commit plain Secret manifests to Git (use SOPS or External Secrets).
+
+**Read more:** [22 · IAM and secrets](../../topics/22-iam-secrets/README.md) · [52 · Kubernetes security](../../topics/52-kubernetes-security-multitenancy/README.md)
 
 ### 068. How do you rotate a credential without downtime?
 
-Support overlap or a coordinated switch, deliver the new value, verify adoption, revoke the old one, and observe. Account for connection pools, caches, sessions, and failed consumers.
+Keep two valid credentials during the switch:
+
+1. Create the new credential while the old one still works.
+2. Move every consumer to the new one, and verify they all did.
+3. Revoke the old credential.
+4. Watch for failures caused by anything still using the old one.
+
+Systems that accept two credentials at once make this possible. Better still, use short-lived credentials that rotate automatically.
+
+**Read more:** [22 · IAM and secrets](../../topics/22-iam-secrets/README.md) · [60 · PKI and secrets platforms](../../topics/60-pki-certificates-secrets-platforms/README.md)
 
 ### 069. What is Terraform state for?
 
-It associates configured addresses with managed objects and records attributes. Protect it as sensitive operational data; configuration alone may not safely reconstruct management identity.
+It maps each resource block in your code to a real object, stores that object's attributes, and records dependencies, so Terraform can plan changes. Without state, Terraform could not know which real resource a block manages. Question 105 covers what goes wrong with state.
+
+**Read more:** [16 · Terraform and OpenTofu](../../topics/16-terraform-opentofu-iac/README.md)
 
 ### 070. What does state locking prevent?
 
-It helps prevent concurrent state writers. It does not guarantee application correctness, prevent every out-of-band infrastructure change, or replace plan review.
+Two runs changing the same state at once, which can corrupt the state or make conflicting changes. The first run takes the lock; others wait or fail. Remove a stale lock left by a crashed run with `force-unlock` only after confirming that no run is still active.
 
-### 071. What changed in Terraform S3 locking guidance?
+**Read more:** [16 · Terraform and OpenTofu](../../topics/16-terraform-opentofu-iac/README.md) · [IaC state runbook](../../runbooks/iac-state.md)
 
-The reviewed backend documents native S3 lock files via use_lockfile and deprecates DynamoDB locking. Verify engine version, migration compatibility, and permissions for state and lock objects.
+### 071. What changed in Terraform's S3 backend locking?
 
-### 072. How should Terraform/OpenTofu migration be evaluated?
+The S3 backend now supports native locking with a lock file stored in the bucket (`use_lockfile = true`), and DynamoDB-based locking is deprecated. When migrating, check the Terraform version you need, grant IAM permissions for the lock object, and test the change, enabling both mechanisms during the transition if you need to.
 
-Treat engines as distinct products: inventory features/providers, back up state, test on copies or controlled environments, inspect plans, and document rollback constraints. Shared ancestry is not perpetual compatibility.
+**Read more:** [16 · Terraform and OpenTofu](../../topics/16-terraform-opentofu-iac/README.md)
 
-### 073. Why can a small IaC edit propose replacement?
+### 072. How would you evaluate moving between Terraform and OpenTofu?
 
-Identity/address changes, immutable provider attributes, lifecycle settings, or provider behavior can require recreation. Inspect the exact plan and data impact before applying.
+Check compatibility of your current version and state, the providers and modules you use, features that differ (for example, OpenTofu's state encryption, or features only Terraform has), CI integrations, and licensing and support needs. Try it on low-risk stacks first: a plan with the new tool should show no changes. Do not assume the two will stay identical; pin versions.
+
+**Read more:** [16 · Terraform and OpenTofu](../../topics/16-terraform-opentofu-iac/README.md)
+
+### 073. Why can a small IaC change trigger a replacement?
+
+Some attributes cannot be changed on an existing resource (for example, a database's engine or a subnet's address range), so the provider must destroy and recreate it. Renaming a resource block without a `moved` block also looks like a delete plus a create. Always read the plan for "must be replaced", and protect critical resources with `prevent_destroy` and policy checks.
+
+**Read more:** [16 · Terraform and OpenTofu](../../topics/16-terraform-opentofu-iac/README.md) · [Scenario 4](../scenarios.md)
 
 ### 074. What is the difference between an SBOM and provenance?
 
-An SBOM inventories components; provenance describes production of an artifact. Both need trustworthy generation and interpretation, and neither alone proves the software is safe.
+An **SBOM** (software bill of materials) lists what is inside an artifact: components, versions, and licenses. **Provenance** describes how the artifact was built: the source repository and commit, the build system, and its inputs, signed so it can be verified (for example, SLSA provenance). The SBOM answers "what is in it?"; provenance answers "where did it come from?".
 
-### 075. What must signature verification constrain?
+**Read more:** [23 · Supply chain](../../topics/23-devsecops-supply-chain/README.md)
 
-The artifact digest and the expected authorized signing identity/key, issuer where relevant, and trust policy. A valid signature from an arbitrary identity is not sufficient.
+### 075. What must signature verification check to be meaningful?
+
+Not only "is it signed?" but "signed by whom, for what": the expected identity (for keyless signing, the certificate identity and OIDC issuer, such as your CI workflow on your repository's main branch), the exact artifact digest, and any required attestations such as provenance from your build system. Otherwise any valid signature from anyone would pass.
+
+**Read more:** [23 · Supply chain](../../topics/23-devsecops-supply-chain/README.md)
 
 ### 076. Where should policy be enforced?
 
-Provide early feedback in development and enforce at authoritative boundaries where bypass matters. Test input schemas, exceptions, availability, and failure behavior.
+At several points, each with a purpose: in the editor and pre-commit hooks (fast feedback), in CI on code and plans (catch problems before merge), at admission or deployment time (the last line of defense, whatever path a change took), and through runtime audits (detect drift). The authoritative point is the one nobody can bypass, usually admission control or the cloud's organization policies.
 
-### 077. Why can check mode still be insufficient for Ansible safety?
+**Read more:** [24 · Policy as code](../../topics/24-policy-security-governance/README.md)
 
-It is a simulation with module-dependent support, and tasks can opt out. Read task behavior, protect diff output, and validate on disposable targets before fleet rollout.
+### 077. Why is Ansible check mode not enough to prove a run is safe?
+
+Check mode predicts changes, but tasks that run commands (`command`, `shell`) are skipped or cannot predict their effect, tasks that depend on earlier changes can report misleading results, and some modules do not support check mode. Use it with `--diff`, test on staging, roll out to a few hosts first (`--limit`, `serial`), and keep tasks idempotent.
+
+**Read more:** [17 · Ansible and Packer](../../topics/17-ansible-packer/README.md)
 
 ### 078. Do cloud budget alerts cap spending?
 
-Not inherently. They usually provide notification unless an explicit enforcement action is configured. Understand delay, covered charges, and whether automated restrictions could harm critical workloads.
+No. Budgets notify you when actual or forecast spending crosses a threshold. They do not stop resources by themselves, and billing data can lag by hours. To limit spending you need automated actions (some clouds can trigger them from budget alerts), quotas, and policies that prevent expensive resources.
+
+**Read more:** [36 · FinOps](../../topics/36-finops-sustainability/README.md)
 
 ### 079. What is a useful cost metric?
 
-Cost per meaningful business unit, with a documented allocation boundary and denominator. Pair it with reliability and quality so cheaper failures are not mistaken for efficiency.
+A unit cost that links spending to business value: cost per request, per customer, per order, or per gigabyte processed. Unlike total spend, it shows whether efficiency improves as the business grows. Combine it with cost allocation by team and service.
 
-### 080. How do you assess multi-region readiness?
+**Read more:** [36 · FinOps](../../topics/36-finops-sustainability/README.md)
 
-Test data authority, failover/failback, remaining capacity, keys, identity, quotas, external dependencies, and user routing. Multiple deployed copies alone do not prove recoverability.
+### 080. How do you assess whether a service is ready to run in several regions?
+
+Check data replication and the resulting RPO, where state lives, regional dependencies (identity, secrets, DNS, CI/CD), capacity and quotas in each region, how traffic is routed and failed over, how long a failover takes and whether it has been tested, data residency rules, and cost. Then run a failover exercise.
+
+**Read more:** [46 · Multi-region and edge](../../topics/46-multiregion-edge/README.md) · [30 · Resilience](../../topics/30-resilience-disaster-recovery/README.md)

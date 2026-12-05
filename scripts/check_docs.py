@@ -7,6 +7,8 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_TOPICS = 60
+EXPECTED_QUESTIONS = 160
 
 
 def headings_and_text(path):
@@ -54,18 +56,34 @@ def main():
                 elif not destination.exists():
                     errors.append(f'{relative}:{line_no}: missing local target: {target}')
                 # Fragment spelling and remote availability are intentionally not certified.
-    manifest = json.loads((ROOT / 'reference/topics.json').read_text())
+    manifest = json.loads((ROOT / 'about/topics.json').read_text())
     actual = {str(p.relative_to(ROOT)) for p in (ROOT / 'topics').glob('*/README.md')}
     declared = {item['path'] for item in manifest}
     if actual != declared:
         errors.append('topic manifest and topic README paths differ')
-    if len(actual) != 50:
-        errors.append(f'expected 50 topic READMEs; found {len(actual)}')
-    questions = 0
-    for p in (ROOT / 'interview').glob('*/README.md'):
-        questions += len(re.findall(r'^### \d{3}\. ', p.read_text(), flags=re.M))
-    if questions != 100:
-        errors.append(f'expected 100 interview questions; found {questions}')
+    if len(actual) != EXPECTED_TOPICS:
+        errors.append(f'expected {EXPECTED_TOPICS} topic READMEs; found {len(actual)}')
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    learning_path = (ROOT / 'LEARNING-PATH.md').read_text(encoding='utf-8')
+    for path in sorted(actual):
+        text = (ROOT / path).read_text(encoding='utf-8')
+        if '**Who needs this chapter:**' not in text:
+            errors.append(f'{path}: missing the role table ("Who needs this chapter")')
+        if not re.search(r'^## \d+\. Cheat sheet\s*$', text, flags=re.M):
+            errors.append(f'{path}: missing a numbered "Cheat sheet" section')
+        if text.count('<details>') != text.count('</details>'):
+            errors.append(f'{path}: unbalanced <details> blocks')
+        if path not in readme:
+            errors.append(f'README.md does not link to {path}')
+        if path not in learning_path:
+            errors.append(f'LEARNING-PATH.md does not link to {path}')
+    numbers = []
+    for p in sorted((ROOT / 'interview').glob('*/README.md')):
+        numbers += [int(n) for n in re.findall(r'^### (\d{3})\. ', p.read_text(encoding='utf-8'), flags=re.M)]
+    questions = len(numbers)
+    if sorted(numbers) != list(range(1, EXPECTED_QUESTIONS + 1)):
+        errors.append(f'expected interview questions numbered 001-{EXPECTED_QUESTIONS} exactly once; '
+                      f'found {questions}')
     python_files = [p for p in ROOT.rglob('*.py') if '__pycache__' not in p.parts]
     for p in python_files:
         try:

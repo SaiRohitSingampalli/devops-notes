@@ -1,85 +1,151 @@
-# Interview preparation — Foundations
+# Interview preparation: foundations
 
-[Interview index](../README.md) · [Topic index](../../README.md)
+[Interview index](../README.md) · [Home](../../README.md)
 
-These are answer anchors, not scripts to memorize. Add an example, a failure mode, and a tradeoff. Consult the linked topic chapters and their official references for depth.
+Questions 001–020: Linux, networking, Git, scripting, and containers. These come up in interviews for **all three roles**. Answer in your own words, add an example, and use the **Read more** links to study a topic properly.
 
 ### 001. What is DevOps?
 
-A way of improving software delivery and operation through shared ownership, small changes, automation, and feedback. Explain the business outcome and the delivery constraint before naming tools.
+DevOps is a way of working in which the people who build software and the people who run it share responsibility for delivering it quickly and reliably. In practice that means small, frequent changes; automated building, testing, and deployment; and fast feedback from production back to developers. A good answer starts with the outcome (faster and safer delivery), then the practices, and only then the tools.
+
+**Read more:** [01 · DevOps culture](../../topics/01-devops-culture/README.md)
 
 ### 002. How do CI, continuous delivery, and continuous deployment differ?
 
-CI integrates changes frequently with feedback. Continuous delivery maintains releasable software with a possible release decision. Continuous deployment automatically releases eligible changes after the agreed checks.
+- **Continuous integration (CI):** developers merge small changes into the main branch often, at least daily, and every merge is built and tested automatically.
+- **Continuous delivery:** the main branch is always releasable. Every change that passes the pipeline *could* go to production, but a person decides when.
+- **Continuous deployment:** every change that passes the pipeline goes to production automatically, with no manual step.
 
-### 003. What do current DORA delivery metrics measure?
+**Read more:** [11 · CI/CD design](../../topics/11-ci-cd-design/README.md) · [14 · Release engineering](../../topics/14-release-engineering/README.md)
 
-Change lead time, deployment frequency, failed deployment recovery time, change fail rate, and deployment rework rate. Define boundaries and compare services in context; do not use them to rank individuals.
+### 003. What do the DORA delivery metrics measure?
+
+DORA's current model has five metrics in two groups:
+
+| Group | Metric | Question it answers |
+|---|---|---|
+| Throughput | Change lead time | How long from commit to running in production? |
+| Throughput | Deployment frequency | How often do we deploy to production? |
+| Throughput | Failed deployment recovery time | When a deployment breaks production, how fast is service restored? |
+| Instability | Change fail rate | What share of deployments need immediate fixing? |
+| Instability | Deployment rework rate | What share of deployments are unplanned fixes for production problems? |
+
+They describe a team's delivery process. Compare a team with its own past, never rank individuals with them.
+
+**Read more:** [01 · DevOps culture](../../topics/01-devops-culture/README.md)
 
 ### 004. What happens when a browser requests an HTTPS URL?
 
-Resolution, routing, transport setup, TLS, HTTP, intermediary processing, application work, and response handling. Mention caches and connection reuse, which can skip or move steps.
+1. **DNS:** the browser checks its caches, then asks a resolver, which finds the IP address from the authoritative servers.
+2. **Connection:** a TCP three-way handshake to that IP on port 443 (or QUIC over UDP for HTTP/3).
+3. **TLS handshake:** client and server agree on keys; the server presents its certificate, and the browser checks that a trusted CA issued it for this hostname and that it has not expired.
+4. **HTTP request:** sent over the encrypted connection, often through a CDN, load balancer, or reverse proxy before reaching the application.
+5. **Response:** the application does its work (perhaps calling databases and other services) and responds. The browser renders the page and fetches more resources, reusing the connection.
 
-### 005. Why can DNS changes take longer than the TTL to appear?
+Mention that caches and connection reuse can skip some steps.
 
-Resolvers, client caches, negative caching, application behavior, and existing connections affect observed traffic. The authoritative TTL is only one part of the path.
+**Read more:** [03 · Networking, DNS, and TLS](../../topics/03-networking-dns-tls/README.md) · [48 · HTTP and API reliability](../../topics/48-http-api-reliability/README.md)
+
+### 005. Why can a DNS change take longer than the TTL to appear?
+
+- Caches keep the **old** record for the **old** TTL. Lowering the TTL at the moment of the change does not help; lower it well in advance.
+- Some resolvers, applications, and runtimes cache longer than the TTL or keep their own cache.
+- **Negative caching:** an earlier "this name does not exist" answer is also cached.
+- Existing connections stay open to the old IP address whatever DNS now says.
+
+**Read more:** [03 · Networking, DNS, and TLS](../../topics/03-networking-dns-tls/README.md)
 
 ### 006. What is the difference between a process and a thread?
 
-A process has an execution and resource context; threads share much of that context. Explain scheduling, shared memory, synchronization, and why one blocked thread does not necessarily stop every thread.
+A **process** is a running program with its own memory, open files, and other resources, isolated from other processes. **Threads** run inside a process and share its memory and resources; each has its own stack. Threads communicate cheaply through shared memory but need locks to avoid conflicting updates, and a crash in one thread usually ends the whole process.
 
-### 007. Does high load average prove CPU saturation?
+**Read more:** [02 · Linux](../../topics/02-linux-operating-systems/README.md)
 
-No. Inspect runnable work, uninterruptible waits, core count, actual CPU use, I/O, and cgroup limits. Load average and utilization measure different properties.
+### 007. Does a high load average prove the CPU is saturated?
 
-### 008. Why can a filesystem remain full after deleting a large log?
+No. On Linux, load average counts tasks that are running or waiting for a CPU **and** tasks in uninterruptible sleep, usually waiting for disk or network storage. Compare it with the number of CPUs, then check actual CPU use and run queue (`vmstat 1`, `mpstat`), I/O wait, and pressure stall information (`/proc/pressure/cpu` and `/proc/pressure/io`). In containers, also check CPU throttling.
 
-A process may hold the deleted file open. Also check the actual mount, inodes, snapshots, and other growth. Avoid truncating unrelated files without identifying ownership.
+**Read more:** [59 · Linux performance](../../topics/59-linux-performance-tuning/README.md) · [02 · Linux](../../topics/02-linux-operating-systems/README.md)
+
+### 008. Why can a filesystem stay full after you delete a large log file?
+
+A process still has the file open. Deleting removes the name, but the space is only freed when the last open handle closes. Find such files with `lsof +L1`, then make the process reopen its logs (restart or signal it). Also check that you deleted on the right mount, that inodes are not exhausted (`df -i`), and that snapshots are not holding the blocks.
+
+**Read more:** [02 · Linux](../../topics/02-linux-operating-systems/README.md)
 
 ### 009. What is the difference between SIGTERM and SIGKILL?
 
-SIGTERM permits application cleanup if handled; SIGKILL cannot be caught. Prefer bounded graceful termination, while recognizing that a stuck process may eventually require forced termination.
+**SIGTERM** asks a process to stop. The process can catch it, finish in-flight work, close connections, and exit cleanly. **SIGKILL** cannot be caught: the kernel ends the process immediately, with no cleanup. Kubernetes sends SIGTERM, waits for `terminationGracePeriodSeconds` (30 seconds by default), then sends SIGKILL. Applications should handle SIGTERM; in containers, the process running as PID 1 gets no default signal handling, so it must handle signals itself or run under a small init.
+
+**Read more:** [02 · Linux](../../topics/02-linux-operating-systems/README.md) · [07 · Containers](../../topics/07-containers-docker/README.md) · [08 · Kubernetes fundamentals](../../topics/08-kubernetes-fundamentals/README.md)
 
 ### 010. How do namespaces and cgroups differ?
 
-Namespaces isolate views of resources; cgroups account for and constrain resource use. Container behavior depends on both plus capabilities, security policy, filesystem, and runtime configuration.
+**Namespaces** control what a process can **see**: its own process IDs, network interfaces, mounts, hostname, and users. **Cgroups** control how much it can **use**: CPU, memory, I/O, and number of processes, and they measure that use. Containers combine both, plus capabilities, seccomp, and AppArmor or SELinux. Containers share the host kernel, so they are weaker isolation than virtual machines.
 
-### 011. Why does TCP success not prove application health?
+**Read more:** [07 · Containers](../../topics/07-containers-docker/README.md) · [02 · Linux](../../topics/02-linux-operating-systems/README.md)
 
-A listener can accept a connection while requests fail, authorization is wrong, dependencies are unavailable, or responses are incorrect. Verify the intended user operation.
+### 011. Why does a successful TCP connection not prove the application is healthy?
+
+The handshake only proves something accepts connections on that port, and that can be the kernel, a proxy, or a load balancer. The application may still return errors, hang, depend on a broken database, or run the wrong version. Health checks should use the real protocol (for example, an HTTP request to a health endpoint), and user experience should be measured with SLIs.
+
+**Read more:** [03 · Networking, DNS, and TLS](../../topics/03-networking-dns-tls/README.md) · [48 · HTTP and API reliability](../../topics/48-http-api-reliability/README.md)
 
 ### 012. What does TLS verify?
 
-With correct validation, TLS authenticates the endpoint identity and protects transport confidentiality/integrity. It does not authorize a business action or guarantee the backend application is trustworthy.
+With verification turned on, TLS proves that the server holds the private key for a certificate that a trusted CA issued for that hostname, and that the certificate is valid. It then encrypts the traffic and detects tampering. It does **not** prove the server is honest or safe, and it does not identify the client unless mutual TLS is used. Disabling verification (for example, `curl -k`) removes the identity guarantee.
+
+**Read more:** [03 · Networking, DNS, and TLS](../../topics/03-networking-dns-tls/README.md) · [60 · PKI and certificates](../../topics/60-pki-certificates-secrets-platforms/README.md)
 
 ### 013. When would you choose Python over shell?
 
-For structured data, complex branching, API clients, validation, and testable logic. Shell is useful for bounded command orchestration; avoid constructing commands from untrusted strings.
+Shell is good for short scripts that run commands and pass text between them. Choose Python when the script needs data structures, JSON or YAML parsing, API calls with proper error handling, complex logic, or tests, or when it will grow and others will maintain it. Choose Go for tools you distribute as a single binary or that need heavy concurrency.
+
+**Read more:** [05 · Scripting and automation](../../topics/05-scripting-automation/README.md)
 
 ### 014. What makes automation idempotent?
 
-Repeated execution preserves the intended result or recognizes an already completed business operation. Discuss durable keys, transactions, partial failure, and concurrency rather than merely checking whether a file exists.
+Running it once or many times leaves the system in the same final state. It checks the current state and changes only what differs (create if missing, update if different, otherwise do nothing) instead of blindly appending or creating. This matters because automation gets rerun after partial failures. Examples: Ansible modules, Terraform, `mkdir -p`, and database upserts.
 
-### 015. Why should retries have jitter and a deadline?
+**Read more:** [05 · Scripting and automation](../../topics/05-scripting-automation/README.md) · [17 · Ansible and Packer](../../topics/17-ansible-packer/README.md)
 
-Jitter reduces synchronized retry bursts; deadlines bound total work and user waiting. Retry only suitable transient failures and operations whose repeated effects are controlled.
+### 015. Why should retries use jitter and a deadline?
+
+Without jitter, clients that failed together retry together, hitting the recovering service in synchronized waves. Random jitter spreads the retries out. A deadline (a total time budget) stops retrying once the answer is no longer useful and limits the extra load. Also cap the number of attempts and retry only transient errors on idempotent operations.
+
+**Read more:** [05 · Scripting and automation](../../topics/05-scripting-automation/README.md) · [30 · Resilience](../../topics/30-resilience-disaster-recovery/README.md)
 
 ### 016. What is the difference between merge and rebase?
 
-Merge integrates histories; rebase replays commits and changes their identities. Rebase can clarify private work, but rewriting shared history requires coordination.
+**Merge** joins two branches with a merge commit and keeps the real history. **Rebase** replays your commits on top of another branch, creating new commits and a straight-line history. Because rebase rewrites commit IDs, use it only on branches nobody else has built on, such as your own feature branch before merging.
 
-### 017. When is revert preferable to reset?
+**Read more:** [04 · Git](../../topics/04-git-collaboration/README.md)
 
-Revert records a compensating change in shared history. Reset changes references and may alter local files depending on flags. Choose based on publication, recovery, and collaboration needs.
+### 017. When is `git revert` better than `git reset`?
+
+`git revert` adds a new commit that undoes an earlier one. History is not rewritten, so it is safe on shared branches such as `main`. `git reset` moves the branch pointer and can throw commits away; that is fine for local work you have not pushed, but on a shared branch it forces everyone else to repair their copies.
+
+**Read more:** [04 · Git](../../topics/04-git-collaboration/README.md)
 
 ### 018. What should you do after committing a secret?
 
-Revoke or rotate it first, investigate exposure, then coordinate removal from history and copies where appropriate. Deleting the latest file alone does not contain the credential.
+Treat it as exposed, even if you removed it a minute later: clones, forks, CI logs, and caches may already have it.
 
-### 019. Why are dependency lockfiles useful but insufficient?
+1. **Revoke or rotate it first.**
+2. Check logs for any use of it.
+3. Remove it from history if needed (for example, with `git filter-repo`) and ask the hosting provider to clear cached views.
+4. Prevent repeats with secret scanning and push protection.
 
-They constrain resolution and improve reviewability. They do not prove dependencies are safe, cover every build input, or replace an update and vulnerability-response process.
+**Read more:** [04 · Git](../../topics/04-git-collaboration/README.md) · [22 · IAM and secrets](../../topics/22-iam-secrets/README.md) · [Credential exposure runbook](../../runbooks/credential-exposure.md)
+
+### 019. Why are dependency lockfiles useful but not enough?
+
+A lockfile records the exact versions (often with hashes) of all direct and indirect dependencies, so builds are repeatable. It does not make those versions safe. You still need vulnerability scanning, regular updates, trusted registries, and hash verification. It also does not cover the base image, operating-system packages, or build tools.
+
+**Read more:** [06 · Builds and artifacts](../../topics/06-builds-artifacts-dependencies/README.md) · [23 · Supply chain](../../topics/23-devsecops-supply-chain/README.md)
 
 ### 020. What is the difference between an image and a container?
 
-An image packages filesystem/configuration; a container runs a process from that package with runtime isolation. Explain persistent storage and why container state may disappear on replacement.
+An **image** is a read-only template: layered files plus configuration (entrypoint, environment), identified by a digest. A **container** is a running (or stopped) instance of an image, with its own writable layer, processes, namespaces, and resource limits. Many containers can run from one image. Changes made inside a container are lost when it is removed unless they are written to a volume.
+
+**Read more:** [07 · Containers](../../topics/07-containers-docker/README.md)
